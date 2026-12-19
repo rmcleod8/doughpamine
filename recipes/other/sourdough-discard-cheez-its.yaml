@@ -1,0 +1,49 @@
+schema_version: 1
+id: sourdough-discard-cheez-its
+name: Sourdough Discard Cheez-its
+status: published
+category: other
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 135 grams sourdough discard, see recipe notes, 1/2 cup
+    quantity: 135
+    display_quantity: '135'
+    unit: g
+    name: sourdough discard, see recipe notes, 1/2 cup
+  - original: 20 grams all purpose flour, about 2 Tablespoons
+    name: all purpose flour, about 2 Tablespoons
+    quantity: 20
+    unit: g
+    display_quantity: '20'
+  - original: 25 grams unsalted butter, melted, about 2 Tablespoons
+    name: unsalted butter, melted, about 2 Tablespoons
+    quantity: 25
+    unit: g
+    display_quantity: '25'
+  - original: ¼ cup hard, strong-flavored cheese (Asiago/Parmesan/Gruyere), about 30 grams (or more as desired), grated
+    name: hard, strong-flavored cheese (Asiago/Parmesan/Gruyere), about 30 grams (or more as desired), grated
+    quantity: 0.25
+    unit: cup
+    display_quantity: ¼
+  - original: 2 grams salt, about 1/4 teaspoon
+    name: salt, about 1/4 teaspoon
+    quantity: 2
+    unit: g
+    display_quantity: '2'
+  - original: sprinkle of seasoning, as desired
+    name: sprinkle of seasoning
+    quantity: null
+    unit: null
+    qualifier: as desired
+instructions:
+- text: Preheat the oven to 300ºF and line a half sheet pan with a piece of parchment paper.
+- text: Stir down your sourdough discard
+- text: To a small bowl stir together sourdough discard, flour and melted butter. Add salt and cheese. Mix. The dough will resemble a thick batter.
+- text: 'Pour the batter into the middle of the parchment paper. Use an offset spatula or a butter knife to spread the batter very evenly and thinly to cover the parchment paper. '
+- text: Bake for 20 minutes at 300ºF. After 20 minutes, pull the crackers out of the oven. Take a pizza cutter or sharp knife and cut crackers into small squares, about 40 total. Put the crackers back into the oven and bake for another 10-20 minutes until crisp.
+- text: Let the crackers cool for 10 minutes and then break into pieces.
+  timer_seconds: 600
+notes:
+- adapted from https://amybakesbread.com/sourdough-discard-crispy-crackers
