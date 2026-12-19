@@ -1,0 +1,55 @@
+schema_version: 1
+id: meatballs
+name: Meatballs
+status: published
+category: mains
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 3lbs sausage/pork, beef - your ratio
+    quantity: 3
+    display_quantity: '3'
+    unit: lb
+    name: sausage/pork, beef - your ratio
+  - name: Salt and pepper
+    quantity: null
+    unit: null
+    original: Salt and pepper
+  - name: Ground oregano
+    quantity: null
+    unit: null
+    original: Ground oregano
+  - original: 1 ½ cup of Italian bread crumbs
+    quantity: 1.5
+    display_quantity: 1 ½
+    unit: cup
+    name: Italian bread crumbs
+  - original: 1 ½ cup of parmesan cheese
+    quantity: 1.5
+    display_quantity: 1 ½
+    unit: cup
+    name: parmesan cheese
+  - original: 16 cloves of garlic - chopped
+    quantity: 16
+    display_quantity: '16'
+    unit: clove
+    name: garlic - chopped
+  - original: 2-3 eggs per lb of meat
+    quantity:
+      min: 2
+      max: 3
+    display_quantity: 2-3
+    unit: null
+    name: eggs per lb of meat
+instructions:
+- text: Mix with KitchenAid
+- text: Use ice cream scoop to portion
+- text: Roll smooth with hands
+- text: Fry in vegetable oil
+- text: Brown outside, pink inside, 5 mins per side
+  timer_seconds: 300
+- text: Cool, separate oil from leftover meat dripping
+- text: Fry tomato paste with leftover oil + meat bits
+- text: Add to sauce
+notes: []
