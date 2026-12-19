@@ -1,0 +1,121 @@
+{
+  "schema_version": 1,
+  "id": "sprinkle-cookies",
+  "name": "Sprinkle Cookies",
+  "status": "published",
+  "category": "desserts",
+  "tags": [
+    "cookies",
+    "baking",
+    "sprinkles"
+  ],
+  "timing": {
+    "prep_minutes": null,
+    "cook_minutes": null,
+    "rest_minutes": 60
+  },
+  "ingredients": [
+    {
+      "group": "Dough",
+      "items": [
+        {
+          "name": "Butter",
+          "quantity": 1.5,
+          "unit": "stick",
+          "original": "1.5 sticks of butter"
+        },
+        {
+          "name": "Sugar",
+          "quantity": 0.75,
+          "unit": "cup",
+          "original": ".75 cup sugar"
+        },
+        {
+          "name": "Vanilla",
+          "quantity": 2,
+          "unit": "tsp",
+          "original": "2 tsp vanilla"
+        },
+        {
+          "name": "Almond extract",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "original": ".5 tsp almond extract"
+        },
+        {
+          "name": "Egg",
+          "quantity": 1,
+          "unit": null,
+          "original": "1 egg"
+        },
+        {
+          "name": "Flour",
+          "quantity": 2,
+          "unit": "cup",
+          "original": "2 cup flour"
+        },
+        {
+          "name": "Baking powder",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "original": ".5 tsp baking powder"
+        },
+        {
+          "name": "Salt",
+          "quantity": 0.5,
+          "unit": "tsp",
+          "original": ".5 tsp salt"
+        }
+      ]
+    },
+    {
+      "group": "Coating",
+      "items": [
+        {
+          "name": "Sprinkles",
+          "quantity": null,
+          "unit": null,
+          "original": "sprinkles"
+        }
+      ]
+    }
+  ],
+  "instructions": [
+    {
+      "text": "Cream together the butter and sugar."
+    },
+    {
+      "text": "Add the vanilla and almond extract. Mix."
+    },
+    {
+      "text": "Add the egg and mix until creamy."
+    },
+    {
+      "text": "Add the flour, baking powder, and salt. Mix."
+    },
+    {
+      "text": "Roll on parchment."
+    },
+    {
+      "text": "Roll in sprinkles."
+    },
+    {
+      "text": "Refrigerate for 1 hour.",
+      "timer_seconds": 3600
+    },
+    {
+      "text": "Bake at 350°F for 9–11 minutes.",
+      "temperature": {
+        "value": 350,
+        "unit": "F"
+      }
+    }
+  ],
+  "notes": [],
+  "source": {
+    "type": "original",
+    "url": null,
+    "author": null
+  },
+  "image": null
+}

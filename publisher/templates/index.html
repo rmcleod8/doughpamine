@@ -1,0 +1,44 @@
+{% extends "base.html" %}
+{% from "macros.html" import artwork, metrics, tags, arrow %}
+{% block body %}
+  <section class="intro">
+    {% if route %}
+      <a class="back" href="{{ base }}">← Cookbook</a>
+      <h1>{% if route.startswith('tags/') %}#{% endif %}{{ title }}</h1>
+    {% else %}
+      <h1>What’s <em>cooking?</em></h1>
+    {% endif %}
+    <label class="search" hidden>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
+      <input type="search" id="search" aria-label="Search recipes, ingredients, or tags" placeholder="Search recipes or ingredients" autocomplete="off">
+      <kbd aria-hidden="true">/</kbd>
+    </label>
+    <nav class="categories" aria-label="Categories">
+      <a href="{{ base }}recipes/" {% if route in ['', 'recipes/'] %}aria-current="page"{% endif %}>All recipes <span>{{ total }}</span></a>
+      {% for cat in categories if counts[cat] or route == 'categories/' ~ cat ~ '/' %}
+        <a href="{{ base }}categories/{{ cat }}/" {% if route == 'categories/' ~ cat ~ '/' %}aria-current="page"{% endif %}>{{ cat|capitalize }} <span>{{ counts[cat] }}</span></a>
+      {% endfor %}
+    </nav>
+  </section>
+  <p id="matches" role="status" class="sr-only"></p>
+  <section class="cards{% if recipes|length == 1 %} single{% endif %}" aria-label="Recipes">
+  {% for r in recipes %}
+    {% set path = base ~ 'recipes/' ~ r.id ~ '/' %}
+    <article class="recipe-card{% if not r.get('image') and r.id not in illustrations %} no-art{% endif %}" data-recipe="{{ r.id }}">
+      {{ artwork(r) }}
+      <div class="card-copy">
+        <a href="{{ base }}categories/{{ r.category }}/" class="eyebrow">{{ r.category|capitalize }}</a>
+        <h2><a class="stretched" href="{{ path }}">{{ r.name }}</a></h2>
+        {% if r.get('description') %}<p>{{ r.description }}</p>{% endif %}
+        {{ metrics(r) }}
+        <span class="view-link">View recipe {{ arrow() }}</span>
+      </div>
+    </article>
+  {% endfor %}
+  </section>
+  <section id="empty" class="empty" {% if recipes %}hidden{% endif %}>
+    <h2>{% if recipes %}No matching recipes{% else %}No recipes here yet{% endif %}</h2>
+    {% if recipes %}<button id="clear">Clear search</button>{% endif %}
+    <a href="{{ base }}import/" class="button">Add a recipe</a>
+  </section>
+{% endblock %}

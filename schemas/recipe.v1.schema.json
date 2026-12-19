@@ -1,0 +1,123 @@
+{
+  "$schema": "http://json-schema.org/draft-07/schema#",
+  "$id": "urn:doughpamine:recipe:v1",
+  "title": "Doughpamine recipe v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": ["schema_version", "id", "category", "status"],
+  "properties": {
+    "schema_version": {"const": 1},
+    "id": {"$ref": "#/definitions/slug"},
+    "category": {"enum": ["breakfast", "bread", "appetizers", "mains", "sides", "desserts", "drinks", "other"]},
+    "name": {"type": "string", "maxLength": 160},
+    "description": {"type": "string", "maxLength": 2000},
+    "status": {"enum": ["draft", "published"]},
+    "tags": {
+      "type": "array", "maxItems": 20, "uniqueItems": true,
+      "items": {"type": "string", "pattern": "\\S", "maxLength": 48}
+    },
+    "yield": {
+      "type": "object", "additionalProperties": false,
+      "required": ["quantity", "unit"],
+      "properties": {
+        "quantity": {"$ref": "#/definitions/quantity"},
+        "unit": {"$ref": "#/definitions/unit"},
+        "display_quantity": {"$ref": "#/definitions/short"}
+      }
+    },
+    "timing": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "prep_minutes": {"$ref": "#/definitions/minutes"},
+        "cook_minutes": {"$ref": "#/definitions/minutes"},
+        "rest_minutes": {"$ref": "#/definitions/minutes"},
+        "total_minutes": {"$ref": "#/definitions/minutes"}
+      }
+    },
+    "ingredients": {
+      "type": "array", "maxItems": 24,
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["group", "items"],
+        "properties": {
+          "group": {"$ref": "#/definitions/short"},
+          "items": {"type": "array", "maxItems": 150, "items": {"$ref": "#/definitions/item"}}
+        }
+      }
+    },
+    "instructions": {
+      "type": "array", "maxItems": 200, "items": {"$ref": "#/definitions/step"}
+    },
+    "notes": {
+      "type": "array", "maxItems": 40, "items": {"$ref": "#/definitions/text"}
+    },
+    "source": {
+      "type": "object", "additionalProperties": false,
+      "properties": {
+        "type": {"$ref": "#/definitions/short"},
+        "author": {"type": ["string", "null"], "maxLength": 160},
+        "url": {"type": ["string", "null"], "maxLength": 2048, "pattern": "^https?://[A-Za-z0-9.-]+(:[0-9]{1,5})?([/?#][^\\s\\\\]*)?$"},
+        "original_ref": {"type": "string", "maxLength": 96, "pattern": "^sources/[a-z0-9]+(-[a-z0-9]+)*\\.txt$"},
+        "airtable_id": {"type": "string", "maxLength": 100, "pattern": "^[A-Za-z0-9_-]+$"}
+      }
+    },
+    "image": {"type": ["string", "null"], "maxLength": 120, "pattern": "^images/[a-z0-9]+(-[a-z0-9]+)*\\.(png|jpe?g|webp)$"}
+  },
+  "if": {"properties": {"status": {"const": "published"}}},
+  "then": {
+    "required": ["name", "ingredients", "instructions"],
+    "properties": {
+      "name": {"type": "string", "pattern": "\\S"},
+      "ingredients": {
+        "type": "array", "minItems": 1,
+        "items": {"type": "object", "properties": {"items": {"type": "array", "minItems": 1}}}
+      },
+      "instructions": {"type": "array", "minItems": 1}
+    }
+  },
+  "definitions": {
+    "slug": {"type": "string", "maxLength": 80, "pattern": "^[a-z0-9]+(?:-[a-z0-9]+)*$"},
+    "text": {"type": "string", "maxLength": 4000, "pattern": "\\S"},
+    "short": {"type": "string", "maxLength": 120, "pattern": "\\S"},
+    "minutes": {"type": ["integer", "null"], "minimum": 1, "maximum": 525600},
+    "unit": {"type": ["string", "null"], "pattern": "\\S", "maxLength": 48},
+    "amount": {"type": "number", "exclusiveMinimum": 0, "maximum": 1000000000},
+    "quantity": {
+      "anyOf": [
+        {"type": "null"}, {"$ref": "#/definitions/amount"},
+        {
+          "type": "object", "additionalProperties": false, "required": ["min", "max"],
+          "properties": {"min": {"$ref": "#/definitions/amount"}, "max": {"$ref": "#/definitions/amount"}}
+        }
+      ]
+    },
+    "item": {
+      "type": "object", "additionalProperties": false,
+      "required": ["name", "quantity", "unit", "original"],
+      "properties": {
+        "name": {"type": "string", "maxLength": 500, "pattern": "\\S"},
+        "quantity": {"$ref": "#/definitions/quantity"},
+        "unit": {"$ref": "#/definitions/unit"},
+        "display_quantity": {"$ref": "#/definitions/short"},
+        "original": {"type": "string", "maxLength": 1000, "pattern": "\\S"},
+        "qualifier": {"$ref": "#/definitions/short"},
+        "optional": {"type": "boolean"},
+        "substitutions": {"type": "array", "maxItems": 12, "items": {"$ref": "#/definitions/short"}}
+      }
+    },
+    "step": {
+      "type": "object", "additionalProperties": false, "required": ["text"],
+      "properties": {
+        "text": {"$ref": "#/definitions/text"},
+        "timer_seconds": {"type": "integer", "minimum": 1, "maximum": 31536000},
+        "temperature": {
+          "type": "object", "additionalProperties": false, "required": ["value", "unit"],
+          "properties": {
+            "value": {"type": "number", "minimum": -459.67, "maximum": 3000},
+            "unit": {"enum": ["F", "C"]}
+          }
+        }
+      }
+    }
+  }
+}

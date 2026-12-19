@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="en" data-base="{{ base }}">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fffaf0">
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self'; base-uri 'none'; form-action 'none'">
+  <title>{{ title }} · {{ site }}</title>
+  <link rel="canonical" href="{{ canonical }}">
+  <link rel="icon" href="{{ base }}assets/mark.svg">
+  <link rel="preload" href="{{ base }}assets/fraunces-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="{{ base }}assets/site.css">
+  <script src="{{ base }}assets/site.js" defer></script>
+  {% block head %}{% endblock %}
+</head>
+<body>
+  <a class="skip" href="#main">Skip to content</a>
+  <header class="masthead">
+    <div class="wrap top">
+      <a class="brand" href="{{ base }}"><img src="{{ base }}assets/mark.svg" alt="" width="45" height="45">{{ site }}</a>
+      <nav aria-label="Main">
+        <a class="nav-recipes" href="{{ base }}recipes/" {% if route == 'recipes/' %}aria-current="page"{% endif %}>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14q5-1.5 10 1 5-2.5 10-1V5q-5-1.5-10 1v14"/></svg>
+          Recipes
+        </a>
+        <a class="button accent" href="{{ base }}import/" {% if route == 'import/' %}aria-current="page"{% endif %}>
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
+          Add recipe
+        </a>
+      </nav>
+    </div>
+  </header>
+  <main id="main" class="wrap">{% block body %}{% endblock %}</main>
+  <footer class="wrap">
+    <div class="gingham"></div>
+    <div class="footer-line">
+      <span>Our family cookbook</span>
+      <a href="#main">Back to top ↑</a>
+    </div>
+  </footer>
+</body>
+</html>

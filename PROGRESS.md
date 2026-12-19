@@ -1,0 +1,13 @@
+# Doughpamine progress
+
+## 2026-12-19 · Initial inspection
+
+- Read AGENTS.md and IMPLEMENTATION.md from the supplied archive, then extracted both and the unmodified seed after inspecting the existing repository.
+- H1 · `ssh -T git@github.com` authenticated rmcleod8. `git clone git@github.com:rmcleod8/doughpamine.git` found no commits. `git ls-remote --symref origin` found no refs, local unborn HEAD is main. Anonymous GitHub repository API returned 404 alongside successful SSH access, consistent with a private repository. No gh installation or signed-in API session found. No visibility or setting changes.
+- Use Python 3.12 in a local environment and locked Node packages. Initial URL for metadata is the GitHub Pages project path pending owner approval. Deployment, DNS and bulk migration remain gated. Begin with M1.
+
+## M1 · Local proof and M2 publishing foundation
+
+- Added versioned recipe schema, bounded safe YAML, allowlisted build, local fonts, static pages and JSON-LD. Shipped the cookie illustration as decorative art, independent of the seed's null image. The original YAML is unchanged.
+- `make test build` passed 41 Python cases and verified all links, edit data and JSON-LD. `SITE_URL=https://example.org/ make build` passed at root. Rebuilt for the project path. `.venv/bin/ruff check publisher scripts tests` passed. Inspected local Chromium screenshots at 320, 390, 720 and 1440 widths. The 320px header and placeholder needed more room and were adjusted.
+- Private validation and artifact workflow is read-only. Publishing requires main and both repository variables PUBLISH_ENABLED=true and PUBLISH_HOST=github-pages. Neither was set here. Native HomeView, hosting, branch rules, submission and migration gates remain unverified.

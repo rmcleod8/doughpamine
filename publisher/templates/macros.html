@@ -1,0 +1,24 @@
+{% macro artwork(r) -%}
+  {% if r.get('image') %}
+    <img class="cover" src="{{ base }}{{ r.image }}" alt="{{ r.name }}" width="768" height="512">
+  {% elif r.id in illustrations %}
+    <img class="cover" src="{{ base }}assets/{{ r.id }}.webp" alt="Illustration of {{ r.name }}" width="768" height="512">
+  {% endif %}
+{%- endmacro %}
+{% macro tags(r) -%}
+  {% if r.get('tags') %}<div class="tags">
+  {% for tag in r.tags %}<a href="{{ base }}tags/{{ tag_slug(tag) }}/">#{{ tag }}</a>{% endfor %}
+  </div>{% endif %}
+{%- endmacro %}
+{% macro metrics(r) -%}
+  <dl class="facts">
+    {% if display_yield(r.get('yield')) %}<div><dt>Makes</dt><dd>{{ display_yield(r['yield']) }}</dd></div>{% endif %}
+    {% for field in ['prep', 'rest', 'cook', 'total'] %}
+      {% set value = r.get('timing', {}).get(field ~ '_minutes') %}
+      {% if value %}<div><dt>{{ field|capitalize }}</dt><dd>{{ minutes(value) }}</dd></div>{% endif %}
+    {% endfor %}
+    <div><dt>Ingredients</dt><dd>{{ r.ingredients|map(attribute='items')|map('length')|sum }}</dd></div>
+    <div><dt>Steps</dt><dd>{{ r.instructions|length }}</dd></div>
+  </dl>
+{%- endmacro %}
+{% macro arrow() %}<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>{% endmacro %}

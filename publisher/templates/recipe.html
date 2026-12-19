@@ -1,0 +1,54 @@
+{% extends "base.html" %}
+{% from "macros.html" import artwork, metrics, tags %}
+{% block head %}
+  <script type="application/ld+json">{{ data|tojson }}</script>
+{% endblock %}
+{% block body %}
+  <div class="tools">
+    <a class="back" href="{{ base }}recipes/">← All recipes</a>
+    <div class="actions">
+      <button class="plain" id="print" hidden>
+        <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg>Print
+      </button>
+      <a class="button" href="{{ base }}import/?edit={{ r.id }}">Edit recipe</a>
+    </div>
+  </div>
+  <article class="recipe">
+    <header class="recipe-header">
+      <div>
+        <a class="eyebrow" href="{{ base }}categories/{{ r.category }}/">{{ r.category|capitalize }}</a>
+        <h1>{{ r.name }}</h1>
+        {% if r.get('description') %}<p class="prose">{{ r.description }}</p>{% endif %}
+        {{ metrics(r) }}
+        {{ tags(r) }}
+      </div>
+      {{ artwork(r) }}
+    </header>
+    <div class="method">
+      <section>
+        <h2>Ingredients</h2>
+        {% for group in r.ingredients %}
+          {% if group.group|lower != 'ingredients' %}<h3>{{ group.group }}</h3>{% endif %}
+          <ul class="ingredients">
+            {% for item in group['items'] %}<li>{{ ingredient_line(item) }}</li>{% endfor %}
+          </ul>
+        {% endfor %}
+      </section>
+      <section>
+        <h2>Instructions</h2>
+        <ol class="steps">
+          {% for step in r.instructions %}
+          <li id="step-{{ loop.index }}"><span class="step-text">{{ step.text }}</span></li>
+          {% endfor %}
+        </ol>
+      </section>
+    </div>
+    {% if r.get('notes') %}<section class="notes">
+      <h2>Notes</h2>{% for note in r.notes %}<p class="prose">{{ note }}</p>{% endfor %}
+    </section>{% endif %}
+    {% set source = r.get('source', {}) %}
+    {% if source.get('url') or source.get('author') %}
+    <p class="attribution">Source · {% if source.get('url') %}<a rel="noopener noreferrer" href="{{ source.url }}">{{ source.get('author') or source.url }}</a>{% else %}{{ source.author }}{% endif %}</p>
+    {% endif %}
+  </article>
+{% endblock %}
