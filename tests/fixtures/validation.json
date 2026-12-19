@@ -1,0 +1,19 @@
+[
+  {"patch":{"tags":["sugar cookies","décor"]},"valid":true},
+  {"patch":{"tags":["Double  spaces"]},"valid":false},
+  {"patch":{"status":"draft","name":"","instructions":[],"ingredients":[]},"valid":true},
+  {"patch":{"name":"   "},"valid":false},
+  {"patch":{"id":"bad/../id"},"valid":false},
+  {"patch":{"category":"unlisted"},"valid":false},
+  {"patch":{"tags":["sweet","sweet"]},"valid":false},
+  {"patch":{"yield":{"quantity":{"min":2,"max":3},"unit":null}},"valid":true},
+  {"patch":{"yield":{"quantity":{"min":3,"max":2},"unit":"batches"}},"valid":false},
+  {"patch":{"source":{"url":"javascript:alert(1)"}},"valid":false},
+  {"patch":{"source":{"url":"https://example.org/dish?id=5&v=6"}},"valid":true},
+  {"patch":{"source":{"original_ref":"sources/wrong-id.txt"}},"valid":false},
+  {"patch":{"image":"images/../secret.jpg"},"valid":false},
+  {"patch":{"instructions":[{"text":"Mix.","temperature":{"value":120,"unit":"K"}}]},"valid":false},
+  {"patch":{"instructions":[{"text":"Wait.","timer_seconds":0}]},"valid":false},
+  {"patch":{"extra":true},"valid":false},
+  {"patch":{"timing":{"prep_minutes":null,"total_minutes":90}},"valid":true}
+]

@@ -8,13 +8,19 @@ setup:
 	$(UV) sync --locked
 	npm ci --ignore-scripts --no-audit --no-fund
 
-test:
+.PHONY: bundle
+bundle:
+	npm run build
+
+test: bundle
+	npm run check
+	npm test
 	$(PY) -m pytest -q
 
 validate:
 	$(PY) -m publisher.data
 
-build: validate
+build: validate bundle
 	$(PY) -m publisher.build
 	$(PY) -m scripts.check_site
 
@@ -23,7 +29,7 @@ serve: build
 
 format:
 	.venv/bin/ruff format publisher scripts tests
-	./node_modules/.bin/prettier --write publisher/static/*.css publisher/static/*.js
+	./node_modules/.bin/prettier --write publisher/static/*.css publisher/static/*.js scripts/*.mjs importer tests/browser playwright.config.ts
 
 .PHONY: browsers browser-test
 browsers:

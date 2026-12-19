@@ -183,3 +183,15 @@ def test_missing_images(tmp_path, recipe, write_recipe):
 def test_invalid_url(url):
     with pytest.raises(Invalid):
         checked_site_url(url)
+
+
+def test_shared_validation_cases(recipe):
+    from pathlib import Path
+
+    for case in json.loads((Path(__file__).parent / "fixtures/validation.json").read_text()):
+        candidate = {**recipe, **case["patch"]}
+        if case["valid"]:
+            assert validate(candidate) == candidate
+        else:
+            with pytest.raises(Invalid):
+                validate(candidate)

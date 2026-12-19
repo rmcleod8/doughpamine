@@ -110,7 +110,8 @@ def json_file(path, data):
 def copy_assets(output, recipes):
     assets = output / "assets"
     assets.mkdir()
-    for name in ("site.css", "site.js", "mark.svg"):
+    shutil.copyfile(ROOT / ".build/import.js", assets / "import.js")
+    for name in ("site.css", "site.js", "mark.svg", "import.css"):
         shutil.copyfile(ASSETS / name, assets / name)
     for name in ("fraunces", "dm-sans"):
         source = ROOT / "node_modules/@fontsource-variable" / name

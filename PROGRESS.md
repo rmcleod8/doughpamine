@@ -17,3 +17,9 @@
 - Established main over SSH. `git ls-remote --symref origin HEAD refs/heads/main` confirmed HEAD is main at a89ed67 after the initial push. The SSH connection cannot read Actions outcomes or Pages settings.
 - Added Chromium and mobile WebKit tests, including axe checks, search/navigation, print, 320–1280 px layout and JavaScript-disabled reading. Playwright 1.66.1 failed before page creation on macOS 14 (unsupported PushAPIEnabled in its frozen WebKit build). Pinned the compatible 1.60.0 runner. `make browser-test` passed all six tests on both engines in total. This is browser emulation, not physical HomeView or iPhone evidence.
 - Remote Actions outcome, a manually authored recipe PR, owner merge, hosting choice (H2), domain (H3), physical test (H4) and main rules (H5) await external verification. The stable check is Cookbook validation.
+
+## M3 · Local recipe importer
+
+- Added TypeScript text, YAML and JSON adapters, a line-resolution queue, editable groups/amounts/steps/timers/source, revision-aware editing and preview with YAML export. The original input remains available in the editor. AJV compiles the same JSON Schema at build time under a no-eval policy. One shared set of validation cases is exercised by Python and Vitest.
+- Browser checks include real YAML downloads, escaped text, reordering and draft handling. A network observer recorded zero requests from paste through preview and empty local and session storage. Editing preserves stable IDs. Adjusted narrow screen hints and paste height after visual review.
+- `make test build` passed 48 TypeScript and 42 Python cases, type checking, generated links and JSON-LD. `make browser-test` passed 12 Chromium/mobile WebKit cases. Fixed two initial failures for NaN and Infinity being accepted as names. Aligned the axe Playwright peer version with the runner. Physical phone handoff remains H7.

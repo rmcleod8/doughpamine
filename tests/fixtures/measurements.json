@@ -1,0 +1,18 @@
+[
+  ["500g flour",500,"g","flour"],
+  ["flour — 500 grams",500,"g","flour"],
+  ["1 1/2 cups milk",1.5,"cup","milk"],
+  ["½ tsp salt",0.5,"tsp","salt"],
+  ["1½ cups milk",1.5,"cup","milk"],
+  ["2–3 cloves garlic",{"min":2,"max":3},"clove","garlic"],
+  ["salt to taste",null,null,"salt"],
+  ["2 eggs",2,null,"eggs"],
+  [".75 cup sugar",0.75,"cup","sugar"],
+  ["1.5 sticks of butter",1.5,"stick","butter"],
+  ["1-1/2 tablespoons oil",1.5,"tbsp","oil"],
+  ["⅛ teaspoon almond extract",0.125,"tsp","almond extract"],
+  ["1 to 2 lbs apples",{"min":1,"max":2},"lb","apples"],
+  ["1/2–3/4 cup flour",{"min":0.5,"max":0.75},"cup","flour"],
+  ["sprinkles",null,null,"sprinkles"],
+  ["water as needed",null,null,"water"]
+]

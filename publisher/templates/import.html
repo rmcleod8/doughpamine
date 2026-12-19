@@ -1,2 +1,38 @@
 {% extends "base.html" %}
-{% block body %}<h1>Add a recipe</h1><p>The importer is in development.</p>{% endblock %}
+{% block head %}
+  <link rel="stylesheet" href="{{ base }}assets/import.css">
+  <script src="{{ base }}assets/import.js" defer></script>
+{% endblock %}
+{% block body %}
+  <div id="importer" class="workspace" data-repository="{{ repository }}">
+    <ol class="progress" aria-label="Recipe progress">
+      <li aria-current="step">1 &nbsp; Paste</li><li>2 &nbsp; Review</li><li>3 &nbsp; Preview</li>
+    </ol>
+    <h1 tabindex="-1">Add a recipe</h1>
+    <div class="notice error" id="error" role="alert" tabindex="-1" hidden></div>
+    <noscript>Enable JavaScript to import a recipe. You can read the cookbook without it.</noscript>
+    <section id="paste">
+      <p class="lead">Paste your recipe as you wrote it. You can check each ingredient and step before sharing.</p>
+      <div class="input-panel">
+        <div class="between">
+          <label for="original">Recipe text</label>
+          <label class="format">Format
+            <select id="format"><option value="auto">Detect automatically</option><option value="text">Plain text</option><option value="yaml">YAML</option><option value="json">JSON</option></select>
+          </label>
+        </div>
+        <textarea id="original" rows="11" autocomplete="off" spellcheck="false" placeholder="Recipe name&#10;&#10;Ingredients&#10;1 ½ cups milk&#10;2 eggs&#10;…&#10;&#10;Instructions&#10;1. Whisk the milk and eggs.&#10;…"></textarea>
+        <div class="between">
+          <span class="hint" id="size">Up to 128 KiB</span>
+          <button id="parse" class="accent" type="button">Review recipe →</button>
+        </div>
+      </div>
+      <div class="between privacy">
+        <span>Parsing stays on this device. No automatic uploads or saves.</span>
+        <button id="blank" class="plain" type="button">Start blank</button>
+      </div>
+    </section>
+    <section id="resolve" hidden></section>
+    <section id="review" hidden></section>
+    <section id="preview" hidden></section>
+  </div>
+{% endblock %}

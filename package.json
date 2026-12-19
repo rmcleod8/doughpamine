@@ -10,7 +10,10 @@
     "build": "node scripts/bundle.mjs",
     "check": "tsc --noEmit",
     "test": "vitest run importer/tests",
-    "test:browser": "playwright test"
+    "test:browser": "playwright test",
+    "schema": "node scripts/bundle.mjs --schema-only",
+    "pretest": "npm run schema",
+    "precheck": "npm run schema"
   },
   "dependencies": {
     "@fontsource-variable/dm-sans": "5.3.1",
@@ -23,6 +26,7 @@
     "@playwright/test": "1.60.0",
     "@types/node": "26.6.12",
     "esbuild": "0.28.2",
+    "playwright-core": "1.60.0",
     "prettier": "3.10.3",
     "typescript": "7.1.2",
     "vitest": "4.1.12"

@@ -1,0 +1,107 @@
+import { expect, test } from "@playwright/test";
+import { readFileSync } from "node:fs";
+import { parse } from "yaml";
+import { accessible, fits } from "./helpers";
+
+const paste =
+  "Test loaves\nCategory: Bread\nIngredients\nDough:\n500g flour\nSALT??\n1 ½ cups water\nDirections\n1. Mix.\n2. Rest for 1 hour.\n3. Bake at 350°F for 9–11 minutes.";
+test("review, resolve, reorder and export without an upload", async ({
+  page,
+}) => {
+  const errors: string[] = [];
+  page.on("pageerror", (error) => errors.push(error.message));
+  await page.goto("import/");
+  await fits(page);
+  await accessible(page);
+  await page.evaluate(() => document.fonts.ready);
+  const sent: string[] = [];
+  page.on("request", (request) => sent.push(request.url()));
+  await page.locator("#original").fill(paste);
+  await page.getByRole("button", { name: "Review recipe" }).click();
+  await expect(page.locator("h1")).toHaveText("Check these lines");
+  await page.locator("#resolve select").selectOption("ingredient");
+  await page.getByRole("button", { name: "Continue to review" }).click();
+  await expect(page.getByLabel("Ingredient 2 as written")).toHaveValue(
+    "SALT??",
+  );
+  await page.getByLabel("Ingredient 2 as written").fill("½ tsp salt");
+  await page.getByRole("button", { name: "Move step 2 up" }).click();
+  await expect(page.getByLabel("Step 1", { exact: true })).toHaveValue(
+    "Rest for 1 hour.",
+  );
+  await page.getByRole("button", { name: "Move step 1 down" }).click();
+  await page
+    .getByLabel("Recipe name")
+    .fill("Test loaves <script>alert(1)</script>");
+  await fits(page);
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  await expect(page.locator("#preview .ingredients li")).toHaveText([
+    "500g flour",
+    "½ tsp salt",
+    "1 ½ cups water",
+  ]);
+  await expect(page.locator("#preview script")).toHaveCount(0);
+  await expect(page.locator("#preview h2").first()).toContainText("<script>");
+  await fits(page);
+  expect(sent).toEqual([]);
+  expect(
+    await page.evaluate(() => [localStorage.length, sessionStorage.length]),
+  ).toEqual([0, 0]);
+  const yaml = await page.getByLabel("Recipe YAML").inputValue();
+  const recipe = parse(yaml);
+  expect(recipe.ingredients[0].items[1]).toMatchObject({
+    quantity: 0.5,
+    name: "salt",
+  });
+  expect(recipe.instructions[2]).toEqual({
+    text: "Bake at 350°F for 9–11 minutes.",
+    temperature: { value: 350, unit: "F" },
+  });
+  const download = page.waitForEvent("download");
+  await page.getByRole("button", { name: "Download YAML" }).click();
+  const file = await download;
+  expect(file.suggestedFilename()).toBe(recipe.id + ".yaml");
+  expect(readFileSync(await file.path(), "utf8")).toBe(yaml);
+  expect(errors).toEqual([]);
+});
+
+test("edit the published file, preserve the ID and every unchanged value", async ({
+  page,
+}) => {
+  const rows = JSON.parse(readFileSync("dist/recipe-index.json", "utf-8"));
+  test.skip(!rows.length, "Empty cookbook");
+  const id = rows[0].id;
+  const state = JSON.parse(
+    readFileSync("dist/recipes/" + id + "/recipe.json", "utf-8"),
+  );
+  await page.goto("import/?edit=" + id);
+  await expect(page.getByLabel("Recipe ID")).not.toBeEditable();
+  await fits(page);
+  await accessible(page);
+  await page.getByLabel("Recipe name").fill("New name");
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  const output = parse(await page.getByLabel("Recipe YAML").inputValue());
+  expect(output).toEqual({ ...state.recipe, name: "New name" });
+  await accessible(page);
+  await page.getByRole("button", { name: "Back to review" }).click();
+  await expect(page.getByLabel("Recipe name")).toHaveValue("New name");
+});
+
+test("untrusted input is inert, missing data blocks publication but can be a draft", async ({
+  page,
+}) => {
+  await page.goto("import/");
+  await page
+    .locator("#original")
+    .fill("schema_version: 1\nname: !!str test\nstatus: draft");
+  await page.locator("#parse").click();
+  await expect(page.getByRole("alert")).toContainText("YAML tags");
+  await page.locator("#blank").click();
+  await page.getByLabel("Recipe name").fill("Unfinished");
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  await expect(page.getByRole("alert")).toBeVisible();
+  await page.getByLabel("After merge").selectOption("draft");
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  await expect(page.locator("#preview")).toBeVisible();
+  await expect(page.getByLabel("Recipe YAML")).toHaveValue(/status: "draft"/);
+});

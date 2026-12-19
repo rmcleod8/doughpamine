@@ -8,11 +8,13 @@
     {% else %}
       <h1>What’s <em>cooking?</em></h1>
     {% endif %}
-    <label class="search" hidden>
+    {% if recipes %}
+    <label class="search">
       <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="7.5"/><path d="m16 16 6 6"/></svg>
-      <input type="search" id="search" aria-label="Search recipes, ingredients, or tags" placeholder="Search recipes or ingredients" autocomplete="off">
+      <input type="search" id="search" disabled aria-label="Search recipes, ingredients, or tags" placeholder="Search recipes or ingredients" autocomplete="off">
       <kbd aria-hidden="true">/</kbd>
     </label>
+    {% endif %}
     <nav class="categories" aria-label="Categories">
       <a href="{{ base }}recipes/" {% if route in ['', 'recipes/'] %}aria-current="page"{% endif %}>All recipes <span>{{ total }}</span></a>
       {% for cat in categories if counts[cat] or route == 'categories/' ~ cat ~ '/' %}

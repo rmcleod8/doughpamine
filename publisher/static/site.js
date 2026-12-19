@@ -6,6 +6,14 @@ if (printButton) {
 
 const search = document.getElementById("search");
 if (search) {
+  const compact = matchMedia("(max-width: 360px)");
+  function updateHint() {
+    search.placeholder = compact.matches
+      ? "Search recipes"
+      : "Search recipes or ingredients";
+  }
+  updateHint();
+  compact.addEventListener("change", updateHint);
   const normalize = (value) =>
     value.toLowerCase().normalize("NFD").replace(/\p{M}/gu, "");
   const cards = [...document.querySelectorAll("[data-recipe]")];
@@ -42,7 +50,7 @@ if (search) {
             ),
           ]),
         );
-        search.parentElement.hidden = false;
+        search.disabled = false;
         filter();
         search.addEventListener("input", filter);
         document.getElementById("clear").addEventListener("click", () => {
