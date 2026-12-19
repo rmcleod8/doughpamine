@@ -1,0 +1,89 @@
+schema_version: 1
+id: brown-butter-cookie-base
+name: Cookie base (brown butter)
+status: published
+category: desserts
+tags:
+- cookies
+- baking
+- base recipe
+- brown butter
+ingredients:
+- group: Dough
+  items:
+  - name: Unsalted butter
+    quantity: 226
+    unit: g
+    original: 226 g (2 sticks) unsalted butter
+    qualifier: 2 sticks
+  - name: Heavy cream, half-and-half, or whole milk
+    quantity: 28
+    unit: g
+    original: 28 g (2 tablespoons) heavy cream, half-and-half, or whole milk
+    qualifier: 2 tablespoons
+  - name: All-purpose flour
+    quantity: 260
+    unit: g
+    original: 260 g (2 cups) all-purpose flour
+    qualifier: 2 cups
+  - name: Diamond Crystal kosher salt
+    quantity: 6
+    unit: g
+    original: 6 g (2 teaspoons) Diamond Crystal kosher salt
+    qualifier: 2 teaspoons
+  - name: Baking soda
+    quantity: 6
+    unit: g
+    original: 6 g (1 teaspoon) baking soda
+    qualifier: 1 teaspoon
+  - name: Dark brown sugar
+    quantity: 150
+    unit: g
+    original: 150 g (¾ cup packed) dark brown sugar
+    qualifier: ¾ cup packed
+  - name: Granulated sugar
+    quantity: 150
+    unit: g
+    original: 150 g (¾ cup) granulated sugar
+    qualifier: ¾ cup
+  - name: Eggs
+    quantity: 100
+    unit: g
+    original: 100 g (2 large) eggs, cold from the refrigerator
+    qualifier: 2 large, cold
+  - name: Vanilla extract
+    quantity: 15
+    unit: g
+    original: 15 g (1 tablespoon) vanilla extract
+    qualifier: 1 tablespoon
+instructions:
+- text: Measure out 113 g (1 stick) butter and set aside in large bowl. In small saucepan
+    cook remaining 113 g over medium-low heat, stirring frequently until butter boils;
+    continue scraping bottom and sides with heatproof spatula until sputters, foams
+    and browned bits float, 5–7 minutes.
+- text: Add browned butter to bowl with other butter and scrape in all browned bits;
+    add heavy cream (no need to stir). Set aside to cool.
+- text: In medium bowl whisk flour, salt and baking soda; set aside.
+- text: To bowl with browned butter mixture (slightly warm is okay, not hot), add
+    brown and granulated sugars, whisk vigorously until very smooth and thick, about
+    45 seconds. Add eggs and vanilla; whisk until satiny, about 45 seconds.
+- text: Add flour mixture and whisk until batter is smooth and well combined. A little
+    loose is normal. Use flexible spatula to scrape and fold until well incorporated.
+- text: For a variation, incorporate the desired mix-ins before portioning. Measure
+    mix-ins with your heart.
+- text: Portion the dough with an ice cream scoop.
+- text: Bake at 350°F for 12–14 minutes for thin, chewy cookies.
+  temperature:
+    value: 350
+    unit: F
+notes:
+- Reusable brown butter cookie base.
+- Variation 1 — Toasted coconut and chocolate chips.
+- Variation 2 — Toasted coconut, pistachio cream, pistachios, and chocolate chips.
+- 'Mix-in quantities are intentionally unspecified: measure with your heart. The owner
+  has not specified a separate technique for incorporating pistachio cream.'
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null

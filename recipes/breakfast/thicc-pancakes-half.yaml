@@ -1,0 +1,75 @@
+schema_version: 1
+id: thicc-pancakes-half
+name: Thicc Pancakes (Half Batch)
+status: published
+category: breakfast
+tags: []
+ingredients:
+- group: Dry
+  items:
+  - name: All-purpose flour
+    quantity: 340
+    unit: g
+    original: 340g all-purpose flour
+  - name: Sugar
+    quantity: 28
+    unit: g
+    original: 28g  sugar
+  - name: Salt
+    quantity: 4
+    unit: g
+    original: 4g teaspoon salt
+  - name: Baking powder
+    quantity: 6
+    unit: g
+    original: 6g teaspoons baking powder
+  - name: Baking soda
+    quantity: 4
+    unit: g
+    original: 4g teaspoon baking soda
+- group: Wet
+  items:
+  - name: Milk
+    quantity: 1.125
+    unit: cup
+    original: 1 and 1/8 cupsmilk
+  - name: Vegetable oil
+    quantity: 28
+    unit: g
+    original: 28g vegetable oil
+  - name: Vanilla extract
+    quantity: 1.5
+    unit: tsp
+    original: 1.5 teaspoons vanilla extract
+  - name: Eggs
+    quantity: 1.5
+    unit: null
+    original: 1.5 eggs (you can beat 3 eggs and use half of it, or approximately 3
+      tablespoons)
+    qualifier: Beat 3 eggs and use half.
+  - name: Apple cider vinegar
+    quantity: 28
+    unit: g
+    original: 28g apple cider vinegar
+- group: Cooking
+  items:
+  - name: Butter
+    quantity: null
+    unit: null
+    original: add butter to pan
+    qualifier: measure with your heart
+instructions:
+- text: Mix dry very well.
+- text: Mix wet very well.
+- text: Pour wet into dry and mix lightly, 20–25 times.
+- text: Do not stir again; add butter to pan and make whatever size pancakes you want.
+notes:
+- The chef confirmed the metric dry ingredient amounts. Uses the same preparation
+  method as the full Thicc Pancakes recipe.
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null

@@ -1,0 +1,64 @@
+schema_version: 1
+id: taylor-ham-hash
+name: Taylor ham hash
+status: published
+category: breakfast
+tags: []
+ingredients:
+- group: Hash
+  items:
+  - name: Hash browns
+    quantity: null
+    unit: null
+    original: Hash browns
+    qualifier: measure with your heart
+  - name: Taylor ham
+    quantity: null
+    unit: null
+    original: Taylor ham
+    qualifier: measure with your heart
+  - name: Onion powder
+    quantity: null
+    unit: null
+    original: Onion powder
+    qualifier: measure with your heart
+  - name: Garlic powder
+    quantity: null
+    unit: null
+    original: Garlic powder
+    qualifier: measure with your heart
+  - name: Salt
+    quantity: null
+    unit: null
+    original: Salt
+    qualifier: measure with your heart
+  - name: Pepper
+    quantity: null
+    unit: null
+    original: Pepper
+    qualifier: measure with your heart
+  - name: Grain mustard
+    quantity: null
+    unit: null
+    original: Grain mustard
+    qualifier: measure with your heart
+  - name: Avocado oil
+    quantity: 2
+    unit: tbsp
+    original: avocado oil; add about 2 Tbsp of avocado oil
+    qualifier: about
+instructions:
+- text: Add onion powder, garlic powder, salt and pepper to potatoes. Chop Taylor
+    ham into small bites; add to potatoes. Add mustard; mix together well.
+- text: Heat stainless steel pan until water dances; add about 2 tbsp avocado oil.
+- text: Lay hash in pan and spread into an equal-height layer. Cook until crispy on
+    medium-low heat, 8–10 minutes.
+- text: Flip as best as possible and cook another 5–8 minutes.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 4/5'
+source:
+  type: airtable
+  url: null
+  author: null

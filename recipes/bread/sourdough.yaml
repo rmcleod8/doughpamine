@@ -1,0 +1,79 @@
+schema_version: 1
+id: sourdough
+name: Sour dough
+status: published
+category: bread
+tags: []
+ingredients:
+- group: Dough
+  items:
+  - name: Sourdough starter
+    quantity: 50
+    unit: g
+    original: 50g sourdough starter
+  - name: Warm filtered water
+    quantity:
+      min: 250
+      max: 300
+    unit: g
+    original: 250g-300g warm filtered water
+  - name: Extra virgin olive oil
+    quantity: 25
+    unit: g
+    original: 25g evoo
+  - name: Bread flour
+    quantity: 500
+    unit: g
+    original: 500g bread flour
+  - name: Fine sea salt
+    quantity: 10
+    unit: g
+    original: 10g fine sea salt
+- group: Shaping
+  items:
+  - name: Flour
+    quantity: null
+    unit: null
+    original: lightly floured surface; flour coated towel
+    qualifier: measure with your heart
+instructions:
+- text: Mix the wet ingredients (starter, water, EVOO), then add dry. Mix to incorporate
+    all flour.
+- text: Cover and let rest for 30 minutes.
+  timer_seconds: 1800
+- text: Form dough into a ball for 15 seconds.
+  timer_seconds: 15
+- text: Perform stretch and folds 4 times every 30–45 minutes.
+- text: Cover with greased plastic wrap. Let rise for 3–12 hours; dough should double
+    and bounce back.
+- text: 'Shape on a lightly floured surface: fold towards center, then with seam side
+    down rotate into a ball.'
+- text: Put dough in bowl with flour-coated towel. Let rise for 30–60 minutes.
+- text: Can refrigerate here if no time to bake; allow dough to come to room temperature
+    before baking.
+- text: Preheat oven and Dutch oven to 450°F. Transfer dough to parchment paper seam
+    down.
+  temperature:
+    value: 450
+    unit: F
+- text: Turn oven down to 400°F.
+  temperature:
+    value: 400
+    unit: F
+- text: Bake for 20 minutes with lid on.
+  timer_seconds: 1200
+- text: Remove lid and bake for 40 minutes.
+  timer_seconds: 2400
+- text: Let cool for 1 hour.
+  timer_seconds: 3600
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+timing:
+  cook_minutes: 60
+image: images/sourdough.jpg

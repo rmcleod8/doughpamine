@@ -1,0 +1,90 @@
+schema_version: 1
+id: chicken-parm-meatballs
+name: Chicken Parm Meatballs
+status: published
+category: mains
+tags: []
+ingredients:
+- group: Meatballs
+  items:
+  - name: Ground chicken
+    quantity: 1
+    unit: lb
+    original: 1 lb ground chicken
+  - name: Grated Parmesan
+    quantity: 0.5
+    unit: cup
+    original: ½ cup grated Parmesan, plus more for garnish
+    qualifier: plus more for garnish
+  - name: Panko breadcrumbs
+    quantity: 0.3333333333333333
+    unit: cup
+    original: ⅓ cup panko breadcrumbs, plus more for rolling
+    qualifier: plus more for rolling
+    display_quantity: ⅓
+  - name: Egg
+    quantity: 1
+    unit: null
+    original: 1 egg
+  - name: Italian seasoning
+    quantity: 1
+    unit: tbsp
+    original: 1 tbsp Italian seasoning
+  - name: Salt
+    quantity: 0.75
+    unit: tsp
+    original: ¾ tsp salt
+  - name: Fresh basil leaves
+    quantity: null
+    unit: null
+    original: Big handful fresh basil leaves, chopped, plus more for garnish
+    qualifier: big handful, chopped; more for garnish
+  - name: Garlic cloves
+    quantity: 2
+    unit: null
+    original: 2 garlic cloves, minced
+    qualifier: minced
+  - name: Cooking oil
+    quantity: 4
+    unit: tbsp
+    original: 4 tbsp cooking oil
+  - name: Marinara sauce
+    quantity: 1
+    unit: jar
+    original: 1 (24 oz) jar marinara sauce
+    qualifier: 24 oz jar
+  - name: Burrata
+    quantity:
+      min: 2
+      max: 4
+    unit: oz
+    original: 2 to 4 oz burrata
+instructions:
+- text: Preheat oven to 400°F.
+  temperature:
+    value: 400
+    unit: F
+- text: In a large bowl combine ground chicken, Parmesan, breadcrumbs, egg, Italian
+    seasoning, salt, chopped basil and garlic. Whisk egg before mixing. Combine thoroughly.
+- text: Form into 10 meatballs. Pour about ½ cup panko into a small bowl and roll
+    meatballs in it to coat.
+- text: Warm 2 tbsp oil over medium heat in 10-inch skillet. Brown half the meatballs;
+    transfer to holding plate. Wipe out skillet and repeat with remaining meatballs.
+- text: Wipe out skillet again, pour in marinara sauce (it may sizzle), and nestle
+    meatballs into sauce.
+- text: Bake for 8 minutes.
+  timer_seconds: 480
+- text: Tear up burrata and add to skillet. Continue baking for another 2 minutes.
+  timer_seconds: 120
+- text: Garnish with basil and Parmesan before serving.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+yield:
+  quantity: 10
+  unit: meatballs

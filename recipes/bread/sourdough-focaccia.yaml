@@ -1,0 +1,53 @@
+schema_version: 1
+id: sourdough-focaccia
+name: Sourdough focaccia
+status: published
+category: bread
+tags: []
+ingredients:
+- group: Dough
+  items:
+  - name: Active sourdough starter
+    quantity:
+      min: 50
+      max: 75
+    unit: g
+    original: 50-75g active sour dough starter
+  - name: Salt
+    quantity: 13
+    unit: g
+    original: 13g salt
+  - name: Room temperature water
+    quantity: 375
+    unit: g
+    original: 375g room temp water
+  - name: Bread flour
+    quantity: 500
+    unit: g
+    original: 500g bread flour
+  - name: Olive oil
+    quantity: null
+    unit: null
+    original: put in pan with olive oil
+    qualifier: for pan
+instructions:
+- text: Mix.
+- text: Wait 45 minutes.
+  timer_seconds: 2700
+- text: Slap and fold 4 times, every 30 minutes.
+- text: Sit for 2 hours or until doubled.
+- text: Put in pan with olive oil; stretch to corner.
+- text: Cover with plastic wrap. Refrigerate for 3 days.
+  timer_seconds: 259200
+- text: After refrigerating, let the dough come to room temperature for 2–4 hours,
+    or use the bread proof setting for 2 hours.
+- text: Bake at 375–400°F for 20–30 minutes.
+notes:
+- Use either the room-temperature proof or bread proof setting after refrigeration.
+  Baking temperature and time are ranges, as confirmed by the owner.
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+source:
+  type: airtable
+  url: null
+  author: null

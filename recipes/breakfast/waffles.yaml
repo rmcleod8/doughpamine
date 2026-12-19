@@ -1,0 +1,62 @@
+schema_version: 1
+id: waffles
+name: Waffles
+status: published
+category: breakfast
+tags:
+- breakfast
+- chocolate chips
+- waffles
+ingredients:
+- group: Dry
+  items:
+  - name: Flour
+    quantity: 2
+    unit: cup
+    original: 2 cup flour
+  - name: Sugar
+    quantity: 2
+    unit: tbsp
+    original: 2 tbsp sugar
+  - name: Baking powder
+    quantity: 4
+    unit: tsp
+    original: 4 tsp baking powder
+  - name: Salt
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 tsp salt
+- group: Wet
+  items:
+  - name: Eggs
+    quantity: 2
+    unit: null
+    original: 2 eggs
+  - name: Vanilla
+    quantity: 1
+    unit: tbsp
+    original: 1 tbsp vanilla
+  - name: Milk
+    quantity: 1.5
+    unit: cup
+    original: 1.5 cups of milk (warmed in microwave)
+    qualifier: warmed in microwave
+  - name: Butter
+    quantity: 6
+    unit: tbsp
+    original: 6 tbsp butter (melted)
+    qualifier: melted
+instructions:
+- text: Mix dry together.
+- text: Add vanilla to eggs and whisk while heating the milk.
+- text: Add milk and whisk while butter is melting.
+- text: Add butter; continue to whisk.
+- text: Add wet to dry. Mix until smooth.
+- text: Cook the batter in the waffle iron until it beeps.
+notes:
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/waffles.jpg

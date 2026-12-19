@@ -1,0 +1,73 @@
+schema_version: 1
+id: thicc-pancakes
+name: Thicc Pancakes
+status: published
+category: breakfast
+tags:
+- breakfast
+ingredients:
+- group: Dry
+  items:
+  - name: All-purpose flour
+    quantity: 3
+    unit: cup
+    original: 3 Cup AP Flour
+  - name: Sugar
+    quantity: 0.25
+    unit: cup
+    original: 1/4 Cup Sugar
+  - name: Salt
+    quantity: 1.5
+    unit: tsp
+    original: 1 1/2 teaspoon salt
+  - name: Baking powder
+    quantity: 1
+    unit: tbsp
+    original: 1 tablespoon baking powder
+  - name: Baking soda
+    quantity: 1.5
+    unit: tsp
+    original: 1 1/2 teaspoon baking soda
+- group: Wet
+  items:
+  - name: Milk
+    quantity: 2.25
+    unit: cup
+    original: 2 1/4 Cup Milk
+  - name: Vegetable oil
+    quantity: 0.25
+    unit: cup
+    original: 1/4 Cup vegetable oil
+  - name: Vanilla extract
+    quantity: 1
+    unit: tbsp
+    original: 1 tablespoon vanilla extract
+  - name: Eggs
+    quantity: 3
+    unit: null
+    original: 3 eggs
+  - name: Apple cider vinegar
+    quantity: 0.25
+    unit: cup
+    original: 1/4 cup apple cider vinegar
+- group: Cooking
+  items:
+  - name: Butter
+    quantity: null
+    unit: null
+    original: add butter to pan
+    qualifier: measure with your heart
+instructions:
+- text: Mix dry very well.
+- text: Mix wet very well.
+- text: Pour wet into dry and mix lightly, 20–25 times.
+- text: Do not stir again; add butter to pan and make whatever size pancakes you want.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/thicc-pancakes.jpg

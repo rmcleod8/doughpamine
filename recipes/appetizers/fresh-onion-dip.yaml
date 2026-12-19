@@ -1,0 +1,84 @@
+schema_version: 1
+id: fresh-onion-dip
+name: Fresh Onion Dip
+status: published
+category: appetizers
+tags:
+- snack
+- dip
+- onion
+- chips
+ingredients:
+- group: Onions
+  items:
+  - name: Large yellow onions
+    quantity: 4
+    unit: null
+    original: 4 large yellow onion
+  - name: Baking soda
+    quantity: 0.25
+    unit: tsp
+    original: 1/4 tsp + pinch of baking soda
+    qualifier: plus a pinch
+  - name: Dark brown sugar
+    quantity: 1
+    unit: tbsp
+    original: 1Tbsp dark brown sugar
+  - name: Salt
+    quantity: 1
+    unit: tbsp
+    original: 1 Tbsp salt
+  - name: Olive oil
+    quantity: 0.25
+    unit: cup
+    original: 1/4 cup olive oil
+  - name: Sherry vinegar and water
+    quantity: null
+    unit: null
+    original: sherry vinegar + water
+    qualifier: for deglazing
+- group: Dip
+  items:
+  - name: Cooked onion mixture
+    quantity: 0.5
+    unit: cup
+    original: use 1 /2 cup of onion
+  - name: Mayonnaise
+    quantity: 0.75
+    unit: cup
+    original: 3/4 cup mayo
+  - name: Sour cream
+    quantity: 1.5
+    unit: cup
+    original: 1  1/2 cup of sour cream
+  - name: Garlic powder
+    quantity: 0.25
+    unit: tsp
+    original: 1/4 tsp garlic powder
+  - name: White pepper
+    quantity: 0.25
+    unit: tsp
+    original: 1/4 tsp white pepper
+instructions:
+- text: Thin slice onions with 3 mm mandolin blade; break up onions. Add baking soda,
+    brown sugar and salt; stir.
+- text: Cover bowl and rest for 10 minutes.
+  timer_seconds: 600
+- text: Put pot on high heat; add olive oil. Stir often, reduce onions by 75%; should
+    be light gold.
+- text: Reduce heat to medium, keep stirring about 15 minutes until pot is crusting.
+    Deglaze with vinegar and water. Stir to bring color to onions.
+- text: Reduce heat to low; more deglazing until dark golden brown. Should yield 1.5
+    cups.
+- text: For dip use ½ cup of onion; add mayo, sour cream, white pepper and garlic
+    powder.
+- text: Mix and chill.
+notes:
+- Onion mixture yield is about 1.5 cups; only ½ cup is used for the dip.
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 2/5'
+source:
+  type: airtable
+  url: null
+  author: null

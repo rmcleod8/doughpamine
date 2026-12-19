@@ -1,0 +1,33 @@
+schema_version: 1
+id: the-white-sauce
+name: The white sauce
+status: published
+category: sides
+tags:
+- sauce
+ingredients:
+- group: Sauce
+  items:
+  - name: Mayonnaise
+    quantity: 32
+    unit: oz
+    original: 32oz mayonnaise
+  - name: Vinegar
+    quantity: 8
+    unit: oz
+    original: 8oz vinegar
+  - name: Sugar
+    quantity: 4
+    unit: oz
+    original: 4oz sugar
+  - name: Dill weed
+    quantity: 1
+    unit: oz
+    original: 1oz dill weed
+instructions:
+- text: Blend together.
+notes: []
+source:
+  type: airtable
+  url: null
+  author: null

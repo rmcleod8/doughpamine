@@ -1,0 +1,108 @@
+schema_version: 1
+id: strawberry-balsamic-brussels
+name: Strawberry Balsamic Brussels
+status: published
+category: sides
+tags:
+- dinner
+- vegetable
+- oven
+- brussel sprouts
+- bacon
+- feta
+- balsamic
+- strawberry jam
+ingredients:
+- group: Brussels sprouts
+  items:
+  - name: Brussels sprouts
+    quantity: null
+    unit: null
+    original: brussel sprouts (cleaned, halved)
+    qualifier: cleaned, halved
+  - name: Bacon
+    quantity: null
+    unit: null
+    original: bacon (sliced into strips)
+    qualifier: sliced into strips
+  - name: Walnuts
+    quantity: null
+    unit: null
+    original: walnuts (chopped/toasted)
+    qualifier: chopped/toasted
+  - name: Paprika
+    quantity: null
+    unit: null
+    original: Paprika
+    qualifier: measure with your heart
+  - name: Garlic powder
+    quantity: null
+    unit: null
+    original: Garlic powder
+    qualifier: measure with your heart
+  - name: Pepper
+    quantity: null
+    unit: null
+    original: Pepper
+    qualifier: measure with your heart
+  - name: Brown sugar
+    quantity: null
+    unit: null
+    original: Brown sugar
+    qualifier: measure with your heart
+  - name: Ranch seasoning
+    quantity: null
+    unit: null
+    original: Ranch seasoning
+    qualifier: measure with your heart
+  - name: Olive oil
+    quantity: null
+    unit: null
+    original: oil olive
+    qualifier: enough to coat
+  - name: Feta cheese
+    quantity: null
+    unit: null
+    original: top with crumbled feta cheese
+    qualifier: crumbled
+- group: Dressing
+  items:
+  - name: Strawberry jam
+    quantity: null
+    unit: tbsp
+    original: strawberry jam; a couple of table spoons of strawberry jelly
+    qualifier: a couple of tablespoons
+  - name: Balsamic reduction
+    quantity: null
+    unit: null
+    original: Balsamic reduction
+    qualifier: measure with your heart
+  - name: Olive oil
+    quantity: null
+    unit: null
+    original: Olive oil
+    qualifier: measure with your heart
+instructions:
+- text: Preheat oven to 425°F. Line a baking sheet with tin foil.
+  temperature:
+    value: 425
+    unit: F
+- text: Toss sprouts with paprika, garlic powder, pepper, brown sugar, ranch seasoning,
+    and enough olive oil to coat. Spread on baking sheet.
+- text: Put in oven for 20–30 minutes; check at 20 to ensure they are not burning.
+- text: Fry chopped bacon in pan; remove to paper towel lined bowl.
+- text: In another heated frying pan add a couple of teaspoons of bacon fat; add chopped
+    walnuts, toss continuously so they do not burn, about 2 minutes; remove nuts to
+    paper towel lined bowl.
+- text: Put a couple of tablespoons of strawberry jelly in a bowl, add balsamic reduction
+    and olive oil; mix well. Can also heat everything together in a pot.
+- text: Once sprouts are done, put them in a bowl and pour over dressing; toss.
+- text: Add walnuts and bacon; toss. Top with crumbled feta cheese.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null

@@ -1,0 +1,70 @@
+schema_version: 1
+id: sourdough-english-muffins
+name: Sour dough English muffins
+status: published
+category: breakfast
+tags:
+- breakfast
+- baking
+- sourdough
+- muffins
+ingredients:
+- group: Dough
+  items:
+  - name: Sourdough starter
+    quantity: 100
+    unit: g
+    original: 100g sour dough starter
+  - name: Honey
+    quantity: 20
+    unit: g
+    original: 20g honey
+  - name: Warmed milk
+    quantity: 240
+    unit: g
+    original: 240g warmed milk
+  - name: All-purpose flour
+    quantity: 360
+    unit: g
+    original: 360g AP flour
+  - name: Fine sea salt
+    quantity: 5
+    unit: g
+    original: 5g fine sea salt
+- group: Shaping
+  items:
+  - name: Cornmeal
+    quantity: null
+    unit: null
+    original: cornmeal for base
+    qualifier: measure with your heart
+  - name: Flour
+    quantity: null
+    unit: null
+    original: floured surface for dough
+    qualifier: for dusting
+instructions:
+- text: Mix all wet ingredients, then add dry.
+- text: Let sit for 60 minutes.
+  timer_seconds: 3600
+- text: Knead for 5 minutes.
+  timer_seconds: 300
+- text: Let ferment for 8–12 hours.
+- text: Set up a floured surface and a sheet pan lined with parchment sprinkled with
+    cornmeal.
+- text: Press out dough into 1/2 sheet on floured surface. Use a cup or 3-inch biscuit
+    cutter.
+- text: Place on cornmeal parchment.
+- text: Cover with a towel for 1 hour.
+  timer_seconds: 3600
+- text: Cook in a skillet (cast iron works well) for 3–4 minutes per side. Inside
+    temperature should be 200°F or above.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/sourdough-english-muffins.jpg

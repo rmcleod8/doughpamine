@@ -1,0 +1,93 @@
+schema_version: 1
+id: chocolate-peanut-butter-snow-caps
+name: Chocolate Peanut Butter Snow Caps
+status: published
+category: desserts
+tags:
+- cookies
+- peanut butter
+- chocolate chips
+ingredients:
+- group: Dough
+  items:
+  - name: All-purpose flour
+    quantity: 2
+    unit: cup
+    original: 2 cup all purpose flour
+  - name: Baking soda
+    quantity: 0.75
+    unit: tsp
+    original: .75 tsp baking soda
+  - name: Salt
+    quantity: 0.75
+    unit: tsp
+    original: .75 tsp salt
+  - name: Butter
+    quantity: 2
+    unit: stick
+    original: 2 sticks of butter
+  - name: Granulated sugar
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup granulated sugar
+  - name: Powdered sugar
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup powdered sugar
+  - name: Egg
+    quantity: 1
+    unit: null
+    original: 1 egg + egg yolk
+  - name: Egg yolk
+    quantity: 1
+    unit: null
+    original: 1 egg + egg yolk
+  - name: Vanilla
+    quantity: 2
+    unit: tsp
+    original: 2 tsp vanilla
+  - name: Peanut butter chips
+    quantity: 0.5
+    unit: bag
+    original: 1/2 bag peanut butter chips
+  - name: Chocolate chips
+    quantity: 0.5
+    unit: bag
+    original: 1/2 bag chocolate chips
+- group: Finishing
+  items:
+  - name: Powdered sugar
+    quantity: null
+    unit: null
+    original: sift powered sugar on top
+    qualifier: measure with your heart
+instructions:
+- text: Mix flour, salt and baking soda; set aside.
+- text: Cream sugar and butter together in the mixer for 3 minutes.
+  timer_seconds: 180
+- text: Whisk together the egg and egg yolk.
+- text: Add eggs to mixer. Add vanilla to mixer.
+- text: Add flour to mixer until dough forms. Fold in peanut butter and chocolate
+    chips.
+- text: Wrap in Saran Wrap and chill for 2 hours.
+  timer_seconds: 7200
+- text: Preheat oven to 350°F. Slice into pucks and roll into balls just smaller than
+    a ping-pong ball.
+  temperature:
+    value: 350
+    unit: F
+- text: Bake 6–8 per sheet on parchment paper for 12–14 minutes.
+- text: Cool on rack, sift powdered sugar on top, and serve or store.
+notes:
+- The original whisking instruction was unclear; the owner said it probably refers
+  to the egg and egg yolk.
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+timing:
+  rest_minutes: 120
+image: images/chocolate-peanut-butter-snow-caps.jpg
