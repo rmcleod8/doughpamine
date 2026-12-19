@@ -5,6 +5,7 @@ site_url: https://doughpamine.kitchen/
 # Keep the ingredient data independent of decorative artwork.
 illustrations:
   sprinkle-cookies: sprinkle-cookies.jpg
-# Numeric GitHub user IDs, empty until H6.
-submitter_ids: []
-maintainer_ids: []
+# GitHub user IDs. Only the repository owner is authorized until additional
+# household submitters are explicitly approved.
+submitter_ids: [19917124]
+maintainer_ids: [19917124]
