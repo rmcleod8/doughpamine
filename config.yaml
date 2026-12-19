@@ -1,7 +1,7 @@
 site_name: Doughpamine
 repository: rmcleod8/doughpamine
 # Build for the project URL until a host and custom domain are approved.
-site_url: https://rmcleod8.github.io/doughpamine/
+site_url: https://doughpamine.kitchen/
 # Keep the ingredient data independent of decorative artwork.
 illustrations:
   sprinkle-cookies: sprinkle-cookies.jpg
