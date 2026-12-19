@@ -24,3 +24,10 @@ serve: build
 format:
 	.venv/bin/ruff format publisher scripts tests
 	./node_modules/.bin/prettier --write publisher/static/*.css publisher/static/*.js
+
+.PHONY: browsers browser-test
+browsers:
+	./node_modules/.bin/playwright install --only-shell chromium webkit
+
+browser-test: build
+	npm run test:browser

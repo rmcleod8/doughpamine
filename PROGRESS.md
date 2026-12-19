@@ -11,3 +11,9 @@
 - Added versioned recipe schema, bounded safe YAML, allowlisted build, local fonts, static pages and JSON-LD. Shipped the cookie illustration as decorative art, independent of the seed's null image. The original YAML is unchanged.
 - `make test build` passed 41 Python cases and verified all links, edit data and JSON-LD. `SITE_URL=https://example.org/ make build` passed at root. Rebuilt for the project path. `.venv/bin/ruff check publisher scripts tests` passed. Inspected local Chromium screenshots at 320, 390, 720 and 1440 widths. The 320px header and placeholder needed more room and were adjusted.
 - Private validation and artifact workflow is read-only. Publishing requires main and both repository variables PUBLISH_ENABLED=true and PUBLISH_HOST=github-pages. Neither was set here. Native HomeView, hosting, branch rules, submission and migration gates remain unverified.
+
+## M2 · Browser checks and release status
+
+- Established main over SSH. `git ls-remote --symref origin HEAD refs/heads/main` confirmed HEAD is main at a89ed67 after the initial push. The SSH connection cannot read Actions outcomes or Pages settings.
+- Added Chromium and mobile WebKit tests, including axe checks, search/navigation, print, 320–1280 px layout and JavaScript-disabled reading. Playwright 1.66.1 failed before page creation on macOS 14 (unsupported PushAPIEnabled in its frozen WebKit build). Pinned the compatible 1.60.0 runner. `make browser-test` passed all six tests on both engines in total. This is browser emulation, not physical HomeView or iPhone evidence.
+- Remote Actions outcome, a manually authored recipe PR, owner merge, hosting choice (H2), domain (H3), physical test (H4) and main rules (H5) await external verification. The stable check is Cookbook validation.
