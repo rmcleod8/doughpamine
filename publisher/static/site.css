@@ -798,3 +798,119 @@ footer {
     display: none;
   }
 }
+
+.shopping-nav {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-weight: 650;
+  text-decoration: none;
+}
+.count-badge {
+  display: inline-grid;
+  place-items: center;
+  min-width: 1.55rem;
+  height: 1.55rem;
+  padding-inline: 0.3rem;
+  border-radius: 50%;
+  background: var(--soft);
+  font-size: 0.8rem;
+}
+.shopping-intro {
+  padding: clamp(1.8rem, 4vw, 3.4rem) 0 1.4rem;
+}
+.shopping-intro h1 { margin: 0.3rem 0 0.75rem; }
+.shopping-controls,
+.shopping-actions,
+.grocery-group {
+  margin: 1.1rem 0;
+  padding: 1.2rem;
+  border: 1px solid var(--line);
+  border-radius: 1rem;
+  background: var(--white);
+}
+.shopping-controls label,
+#manual-form > label {
+  display: grid;
+  gap: 0.4rem;
+  font-weight: 700;
+}
+.shopping-controls input,
+.manual-row input,
+.selected-recipe select {
+  min-height: 46px;
+  border: 1px solid var(--muted);
+  border-radius: 0.55rem;
+  padding: 0.55rem 0.75rem;
+  background: white;
+}
+.shopping-controls label + label { margin-top: 1rem; }
+.recipe-options,
+.manual-row,
+.share-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.55rem;
+  margin-top: 0.55rem;
+}
+.recipe-option { min-height: 42px; padding: 0.45rem 0.8rem; }
+.hint { margin-top: 0.35rem; color: var(--muted); font-size: 0.9rem; }
+.selected-recipes { display: grid; gap: 0.55rem; }
+.selected-recipe {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  align-items: center;
+  gap: 0.65rem;
+  min-height: 58px;
+  padding: 0.55rem 0.7rem;
+  border-bottom: 1px solid var(--line);
+}
+.selected-recipe a { font-weight: 700; }
+.shopping-actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 1rem;
+}
+.share-actions { align-items: center; }
+.manual-row input { min-width: 12rem; }
+.shopping-groups {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 285px), 1fr));
+  gap: 0.7rem;
+  margin: 1.2rem 0;
+}
+.grocery-group h2 { font-size: 1.45rem; margin-bottom: 0.75rem; }
+.grocery-items { list-style: none; padding: 0; }
+.grocery-item { border-top: 1px solid var(--line); }
+.grocery-item label {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  min-height: 48px;
+  padding: 0.45rem 0.1rem;
+}
+.grocery-item label span { flex: 1; }
+.grocery-item input { width: 1.25rem; height: 1.25rem; accent-color: var(--red); }
+.grocery-item.is-checked label span { color: var(--muted); text-decoration: line-through; }
+.shopping-actions #shopping-status { flex-basis: 100%; min-height: 1.4em; }
+dialog {
+  width: min(92vw, 28rem);
+  margin: auto;
+  padding: 1.4rem;
+  border: 1px solid var(--ink);
+  border-radius: 1rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+dialog::backdrop { background: #30221e99; }
+dialog h2 { font-size: 1.8rem; margin-bottom: 0.7rem; }
+.dialog-actions { display: flex; justify-content: flex-end; gap: 0.6rem; margin-top: 1rem; }
+@media (max-width: 560px) {
+  .top nav { gap: 0.65rem; }
+  .shopping-nav { font-size: 0.82rem; }
+  .selected-recipe { grid-template-columns: 1fr auto; }
+  .selected-recipe .plain { grid-column: 2; justify-self: end; }
+  .shopping-actions { align-items: stretch; }
+}
