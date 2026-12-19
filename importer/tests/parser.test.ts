@@ -1,5 +1,5 @@
 import { describe, expect, test } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, readdirSync } from "node:fs";
 import { adapt } from "../src/adapters";
 import { ingredient, quantity } from "../src/parser/measure";
 import { step } from "../src/parser/steps";
@@ -105,9 +105,14 @@ test("timer extraction keeps ambiguous durations in the text", () => {
 });
 
 test("current recipe YAML and JSON round-trip", () => {
-  const yaml = readFileSync("recipes/desserts/sprinkle-cookies.yaml", "utf8");
-  const recipe = adapt(yaml).recipe;
-  expect(adapt(asYaml(recipe)).recipe).toEqual(recipe);
+  for (const path of readdirSync("recipes", { recursive: true })) {
+    if (typeof path !== "string" || !path.endsWith(".yaml")) continue;
+    const recipe = adapt(
+      readFileSync("recipes/" + path, "utf8"),
+      "yaml",
+    ).recipe;
+    expect(adapt(asYaml(recipe), "yaml").recipe).toEqual(recipe);
+  }
   expect(adapt(JSON.stringify(fixture)).recipe).toEqual(fixture);
   expect(adapt(asYaml(adapt(JSON.stringify(fixture)).recipe)).recipe).toEqual(
     fixture,

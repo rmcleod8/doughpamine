@@ -26,7 +26,10 @@ export default defineConfig({
     },
   ],
   webServer: {
-    command: ".venv/bin/python -m scripts.serve --port 8078",
+    command:
+      (process.platform === "win32"
+        ? ".venv/Scripts/python.exe"
+        : ".venv/bin/python") + " -m scripts.serve --port 8078",
     url: origin + path,
     stderr: "ignore",
     timeout: 15000,

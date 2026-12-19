@@ -415,7 +415,7 @@ export function edit(
     () => ({ text: "" }),
     stepFields,
   );
-  const notes = (recipe.notes ??= []);
+  const notes = recipe.notes ?? [];
   const noteRows = rows(
     notes,
     "note",
@@ -432,6 +432,7 @@ export function edit(
       return;
     }
     try {
+      if (notes.length || recipe.notes) recipe.notes = notes;
       preview(asYaml(recipe));
     } catch (e) {
       fail((e as Error).message);

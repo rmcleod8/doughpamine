@@ -24,3 +24,6 @@ private/
 backups/
 migration-reports/
 airtable/
+
+# Local operator notes
+/HANDOVER.md

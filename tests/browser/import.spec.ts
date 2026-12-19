@@ -82,6 +82,12 @@ test("edit the published file, preserve the ID and every unchanged value", async
   await page.getByRole("button", { name: "Preview recipe" }).click();
   const output = parse(await page.getByLabel("Recipe YAML").inputValue());
   expect(output).toEqual({ ...state.recipe, name: "New name" });
+  const body = await page.getByLabel("Issue body").inputValue();
+  expect(JSON.parse(body.split("\n")[2])).toMatchObject({
+    operation: "update",
+    base_revision: state.revision,
+    recipe: output,
+  });
   await accessible(page);
   await page.getByRole("button", { name: "Back to review" }).click();
   await expect(page.getByLabel("Recipe name")).toHaveValue("New name");
