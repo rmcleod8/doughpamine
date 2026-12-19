@@ -44,3 +44,17 @@
 The updated owner handover confirms HTTPS deployment on doughpamine.kitchen and physical Home View handoff. The detailed device timer checks remain outstanding. Ran the offline ZIP migration with the supplied owner clarifications. Reconciled 23 source identities, one intentional exclusion and the existing seed. The private preview built 22 published recipes with validated links, edit data and JSON-LD. Owner review is required before a batch PR. No production changes were made.
 
 Owner approved the staged migration as written. Prepared 21 additions and nine cover images on migration/airtable-cookbook. The build verified 22 published recipes, links and structured metadata. All 48 Python and 50 TypeScript tests passed. The initial browser run passed desktop and needed a local WebKit installation to run the phone checks.
+
+## Migration released
+
+Owner merged PR #2 at 012c15f. Pages run 50527506159 succeeded. Compared the production index, all 22 recipe pages, all 22 edit JSON files and all nine cover photos byte-for-byte with the validated build. All matched. The local WebKit rerun passed all 14 browser checks. Physical Home View sampling of migrated recipes and owner sign-off on archival remain open.
+
+Owner confirmed the migrated Focaccia recipe works in Apple Home View.
+
+## Shopping list feature · local implementation
+
+Started the separate shopping-list feature after the Airtable migration and owner-confirmed Focaccia Home View sampling. Added recipe-page actions and basket count, static shopping-list route, client-side persisted selections and batch multipliers, conservative ingredient aggregation, exact pantry-name exclusions, manual items, checked state, plain-text share/copy/download, and clear confirmation. Preserves same-source units and displays unscaled qualifier notes explicitly. Added desktop and mobile browser coverage for aggregation, incompatible units, ranges, persistence, cross-tab updates, share fallbacks, download contents and clear confirmation.
+
+`make test build` passed 50 TypeScript and 48 Python tests and generated/verified all 22 published recipes. `SITE_URL=https://doughpamine.kitchen/ make browser-test` passed 44 checks across Chromium and WebKit, including accessibility, viewport, delayed-load, retry, cross-tab and storage-failure cases. Astra's review is clear after fixing all reported issues. No production deployment or physical iPhone shopping-list acceptance has occurred.
+
+The working tree is on `feature/shopping-list`, based on `main` at 012c15fe6d2375f24d3b3be61036512b8771982c. GitHub SSH verified the remote default branch and main SHA. Feature edits are not yet committed, pushed or in a PR. Astra's final code review is clear. Next: inspect the diff, commit and push this separate feature branch, open a review PR, and wait for owner approval before merging. Keep the migration and shopping list in separate PRs.

@@ -4,6 +4,49 @@ if (printButton) {
   printButton.addEventListener("click", () => window.print());
 }
 
+const shoppingKey = "doughpamine-shopping-v1";
+function readShoppingState() {
+  try {
+    const raw = localStorage.getItem(shoppingKey) || "{}";
+    if (raw.length > 200_000) return { recipes: {} };
+    const parsed = JSON.parse(raw);
+    const recipes = {};
+    if (parsed?.recipes && typeof parsed.recipes === "object" && !Array.isArray(parsed.recipes)) {
+      for (const [id, multiplier] of Object.entries(parsed.recipes)) {
+        if (/^[a-z0-9]+(?:-[a-z0-9]+)*$/.test(id) && [0.5, 1, 2, 3].includes(multiplier)) recipes[id] = multiplier;
+      }
+    }
+    return { ...(parsed && typeof parsed === "object" && !Array.isArray(parsed) ? parsed : {}), recipes };
+  } catch {
+    return {};
+  }
+}
+function updateShoppingCount() {
+  const badge = document.getElementById("shopping-count");
+  if (!badge) return;
+  const selected = readShoppingState().recipes || {};
+  const count = Object.keys(selected).length;
+  badge.textContent = String(count);
+  badge.setAttribute("aria-label", `${count} ${count === 1 ? "recipe" : "recipes"}`);
+}
+updateShoppingCount();
+window.addEventListener("storage", updateShoppingCount);
+window.addEventListener("shopping-list-updated", updateShoppingCount);
+document.getElementById("add-shopping")?.addEventListener("click", (event) => {
+  const button = event.currentTarget;
+  const state = readShoppingState();
+  state.recipes ||= {};
+  state.recipes[button.dataset.recipeId] ||= 1;
+  try {
+    localStorage.setItem(shoppingKey, JSON.stringify(state));
+    updateShoppingCount();
+    button.textContent = "Added to shopping list";
+    setTimeout(() => (button.textContent = "Add to shopping list"), 1600);
+  } catch {
+    button.textContent = "Could not save list";
+  }
+});
+
 const search = document.getElementById("search");
 if (search) {
   const compact = matchMedia("(max-width: 360px)");

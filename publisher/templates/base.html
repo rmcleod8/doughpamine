@@ -24,6 +24,9 @@
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 6c-3-2-6-2-10-1v14q5-1.5 10 1 5-2.5 10-1V5q-5-1.5-10 1v14"/></svg>
           Recipes
         </a>
+        <a class="shopping-nav" href="{{ base }}shopping-list/" {% if route == 'shopping-list/' %}aria-current="page"{% endif %}>
+          Shopping list <span id="shopping-count" class="count-badge" aria-label="0 recipes">0</span>
+        </a>
         <a class="button accent" href="{{ base }}import/" {% if route == 'import/' %}aria-current="page"{% endif %}>
           <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v16M4 12h16"/></svg>
           Add recipe

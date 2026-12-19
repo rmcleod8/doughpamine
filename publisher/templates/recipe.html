@@ -10,6 +10,7 @@
       <button class="plain" id="print" hidden>
         <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8V3h12v5M6 17H2V8h20v9h-4M6 14h12v7H6zM17 11h1"/></svg>Print
       </button>
+      <button class="button" id="add-shopping" data-recipe-id="{{ r.id }}" data-recipe-name="{{ r.name }}">Add to shopping list</button>
       <a class="button" href="{{ base }}import/?edit={{ r.id }}">Edit recipe</a>
     </div>
   </div>

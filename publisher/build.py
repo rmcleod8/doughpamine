@@ -111,7 +111,7 @@ def copy_assets(output, recipes):
     assets = output / "assets"
     assets.mkdir()
     shutil.copyfile(ROOT / ".build/import.js", assets / "import.js")
-    for name in ("site.css", "site.js", "mark.svg", "import.css"):
+    for name in ("site.css", "site.js", "shopping-list.js", "mark.svg", "import.css"):
         shutil.copyfile(ASSETS / name, assets / name)
     for name in ("fraunces", "dm-sans"):
         source = ROOT / "node_modules/@fontsource-variable" / name
@@ -184,6 +184,7 @@ def render(root, output, site_url):
             recipes=[r for r in recipes if tag in r.get("tags", [])],
         )
     page("import/", "import", title="Add a recipe")
+    page("shopping-list/", "shopping-list", title="Shopping list")
     index = []
     search = []
     for r in recipes:
