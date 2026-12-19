@@ -1,0 +1,16 @@
+name: Recipe submission
+description: Paste a reviewed issue body from the Doughpamine importer.
+title: "Recipe · "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Copy the issue body from the preview screen, including both comment markers.
+        Keep original text private unless you explicitly approved it for storage in Git.
+  - type: textarea
+    id: submission
+    attributes:
+      label: Recipe submission
+      description: Paste the complete issue body here. The workflow recognizes the versioned JSON block only.
+    validations:
+      required: true

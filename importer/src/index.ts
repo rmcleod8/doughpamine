@@ -1,3 +1,4 @@
+import { submission } from "./submission";
 import { adapt, type Format } from "./adapters";
 import { emptyRecipe, ingredientLine, slugPattern, amountText } from "./mapper";
 import { resolve, type Choice } from "./mapper/resolve";
@@ -195,6 +196,12 @@ function showPreview(yaml: string) {
       "plain",
     ),
     card,
+    submission(
+      byId("importer").dataset.repository!,
+      recipe,
+      revision,
+      current!.originalText,
+    ),
     local,
   );
   stage("preview", "Recipe preview");

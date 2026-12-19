@@ -105,3 +105,30 @@ test("untrusted input is inert, missing data blocks publication but can be a dra
   await expect(page.locator("#preview")).toBeVisible();
   await expect(page.getByLabel("Recipe YAML")).toHaveValue(/status: "draft"/);
 });
+
+test("GitHub handoff is opt-in and has a copy fallback", async ({ page }) => {
+  await page.goto("import/");
+  const outbound: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("github.com")) outbound.push(request.url());
+  });
+  await page
+    .locator("#original")
+    .fill("Bread\nIngredients\n500g flour\nDirections\n1. Mix.");
+  await page.locator("#parse").click();
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  const link = page.getByRole("link", { name: "Open prefilled issue" });
+  const url = new URL((await link.getAttribute("href"))!);
+  expect(url.origin + url.pathname).toBe(
+    "https://github.com/rmcleod8/doughpamine/issues/new",
+  );
+  expect(url.searchParams.get("body")).not.toContain("original_text");
+  await page.getByRole("checkbox", { name: /Include the original/ }).check();
+  expect(await page.getByLabel("Issue body").inputValue()).toContain(
+    '"approve_original":true',
+  );
+  await expect(
+    page.getByRole("link", { name: "Open blank issue" }),
+  ).toBeVisible();
+  expect(outbound).toEqual([]);
+});

@@ -1,0 +1,92 @@
+name: Import recipe
+on:
+  issues:
+    types: [opened]
+  workflow_dispatch:
+    inputs:
+      issue:
+        description: Open recipe issue number to recheck
+        type: string
+        required: true
+permissions: {}
+concurrency:
+  group: recipe-issue-${{ github.event.issue.number || inputs.issue }}
+  cancel-in-progress: false
+jobs:
+  inspect:
+    if: >-
+      github.repository == 'rmcleod8/doughpamine' &&
+      github.ref == 'refs/heads/main' &&
+      (github.event_name == 'workflow_dispatch' || contains(github.event.issue.body, '<!-- doughpamine:recipe:v1 -->'))
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: read
+    outputs:
+      allowed: ${{ steps.inspect.outputs.allowed }}
+      fingerprint: ${{ steps.inspect.outputs.fingerprint }}
+      ready: ${{ steps.inspect.outputs.ready }}
+      slug: ${{ steps.inspect.outputs.slug }}
+      result: ${{ steps.inspect.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build
+      - id: inspect
+        run: .venv/bin/python -m scripts.process_submission check
+        env:
+          GH_TOKEN: ${{ github.token }}
+
+  submit:
+    needs: inspect
+    if: needs.inspect.outputs.ready == 'true'
+    concurrency:
+      group: recipe-id-${{ needs.inspect.outputs.slug }}
+      cancel-in-progress: false
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: read
+    outputs:
+      pr: ${{ steps.submit.outputs.pr }}
+      result: ${{ steps.submit.outputs.result }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: npm run build
+      - id: submit
+        run: .venv/bin/python -m scripts.process_submission publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ needs.inspect.outputs.fingerprint }}
+          EXPECTED_SLUG: ${{ needs.inspect.outputs.slug }}
+
+  report:
+    needs: [inspect, submit]
+    if: "!cancelled() && needs.inspect.outputs.allowed == 'true'"
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: read
+      issues: write
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          ref: refs/heads/main
+          persist-credentials: false
+      - uses: ./.github/actions/setup
+      - run: .venv/bin/python -m scripts.process_submission report
+        env:
+          GH_TOKEN: ${{ github.token }}
+          FINGERPRINT: ${{ needs.inspect.outputs.fingerprint }}
+          RESULT: ${{ needs.submit.outputs.result || needs.inspect.outputs.result }}
+          PR: ${{ needs.submit.outputs.pr }}
