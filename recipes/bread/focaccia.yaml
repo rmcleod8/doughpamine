@@ -1,0 +1,80 @@
+schema_version: 1
+id: focaccia
+name: Focaccia
+status: published
+category: bread
+tags:
+- baking
+- bread
+- oven
+- yeast
+ingredients:
+- group: Dry
+  items:
+  - name: All-purpose flour
+    quantity: 360
+    unit: g
+    original: 360g AP Flour
+  - name: Table salt
+    quantity: 9
+    unit: g
+    original: 9g table salt
+  - name: Sugar
+    quantity: 5
+    unit: g
+    original: 5g sugar
+  - name: Instant yeast
+    quantity: 3
+    unit: g
+    original: 3g instant yeast
+- group: Wet
+  items:
+  - name: Warm filtered water
+    quantity: 284
+    unit: g
+    original: 284g warm filtered water
+  - name: Extra virgin olive oil
+    quantity: 18
+    unit: g
+    original: 18g evoo
+- group: Pan and topping
+  items:
+  - name: Extra virgin olive oil
+    quantity: null
+    unit: null
+    original: grease a square pan with evoo; coat fingers with evoo
+    qualifier: measure with your heart
+  - name: Flaky sea salt
+    quantity: null
+    unit: null
+    original: top with flaky sea salt
+    qualifier: measure with your heart
+instructions:
+- text: Mix dry ingredients; mix in wet ingredients until no dry spots.
+- text: Let rest for 15 minutes.
+  timer_seconds: 900
+- text: Do 8–12 stretch and pulls every 30 minutes for 2 hours.
+- text: Let dough rise for 1 hour in covered bowl in warm space.
+  timer_seconds: 3600
+- text: Grease square pan with EVOO and put a strip of parchment paper in pan. Slowly
+    transfer dough to pan. Flip so both sides are covered in EVOO; gently push toward
+    corners.
+- text: Let rest for 1.5 hours; should be marshmallow jiggly.
+  timer_seconds: 5400
+- text: Preheat oven to 475°F. Coat fingers with EVOO and press dough to bottom of
+    pan. Top with flaky sea salt.
+  temperature:
+    value: 475
+    unit: F
+- text: Bake for 15–18 minutes. Remove from pan to wire rack.
+- text: Turn off oven, slide focaccia directly onto rack and leave for 5–7 minutes.
+- text: Place back on cooling rack. Cut after 30–45 minutes.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 4/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/focaccia.jpg

@@ -1,0 +1,80 @@
+schema_version: 1
+id: baked-chicken-meatballs
+name: Baked chicken meatballs
+status: published
+category: mains
+tags:
+- chicken
+- lunch
+- dinner
+- baked
+- meatballs
+- snacks
+- oven
+- snack
+- cottage cheese
+- panko
+- parmesan
+- ground chicken
+ingredients:
+- group: Meatballs
+  items:
+  - name: Ground chicken
+    quantity: 1
+    unit: lb
+    original: 1lb ground chicken
+  - name: Panko breadcrumbs
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup panko breadcrumbs
+  - name: Parmesan
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup parmesan
+  - name: Olive oil
+    quantity: 2
+    unit: tbsp
+    original: 2 tablespoons olive oil
+  - name: Cottage cheese
+    quantity: null
+    unit: tsp
+    original: couple teaspoons of cottage cheese
+    qualifier: a couple
+  - name: Garlic powder
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon garlic powder
+  - name: Onion powder
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon of onion powder
+  - name: Salt
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon of salt
+  - name: Black pepper and other seasonings
+    quantity: null
+    unit: null
+    original: black pepper and whatever else you feeling
+    qualifier: measure with your heart
+instructions:
+- text: Put parchment on sheet pan.
+- text: Preheat oven to 400°F.
+  temperature:
+    value: 400
+    unit: F
+- text: Mix everything together.
+- text: Roll into about 30 balls.
+- text: Bake for 25–30 minutes.
+notes:
+- Yield is approximate.
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+yield:
+  quantity: 30
+  unit: meatballs

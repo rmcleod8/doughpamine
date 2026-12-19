@@ -1,0 +1,34 @@
+schema_version: 1
+id: watermelon-agua-fresca
+name: Watermelon agua fresca
+status: published
+category: drinks
+tags: []
+ingredients:
+- group: Drink
+  items:
+  - name: Whole watermelon
+    quantity: 1
+    unit: null
+    original: Blend whole watermelon
+  - name: Lime juice
+    quantity: null
+    unit: null
+    original: add lime juice
+    qualifier: measure with your heart
+  - name: Salt
+    quantity: null
+    unit: null
+    original: pinch of salt
+    qualifier: pinch
+instructions:
+- text: Blend whole watermelon.
+- text: Strain.
+- text: Add lime juice and a pinch of salt.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+source:
+  type: airtable
+  url: null
+  author: null

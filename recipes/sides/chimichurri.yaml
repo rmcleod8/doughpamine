@@ -1,0 +1,57 @@
+schema_version: 1
+id: chimichurri
+name: Chimichurri
+status: published
+category: sides
+tags:
+- sauce
+ingredients:
+- group: Sauce
+  items:
+  - name: Italian parsley
+    quantity: 0.5
+    unit: bunch
+    original: 1/2 bunch of Italian parsley chopped fine
+    qualifier: chopped fine
+  - name: Garlic
+    quantity:
+      min: 5
+      max: 6
+    unit: clove
+    original: 5-6 garlic minced
+    qualifier: minced
+  - name: Serrano
+    quantity:
+      min: 1
+      max: 2
+    unit: null
+    original: 1-2 Serrano seeds removed chopped fine
+    qualifier: seeds removed, chopped fine
+  - name: Dried oregano
+    quantity: 0.75
+    unit: tsp
+    original: 3/4 teaspoon of dried oregano
+  - name: Red wine vinegar
+    quantity: 2
+    unit: tbsp
+    original: 2 tablespoon of red wine vinegar
+  - name: Olive oil
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup olive oil
+  - name: Coarse salt
+    quantity: 1
+    unit: tsp
+    original: 1 teaspoon of coarse salt
+  - name: Pepper
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon of pepper
+instructions:
+- text: Mix all ingredients together.
+notes:
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null

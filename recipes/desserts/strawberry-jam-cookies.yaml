@@ -1,0 +1,71 @@
+schema_version: 1
+id: strawberry-jam-cookies
+name: Strawberry Jam Cookies
+status: published
+category: desserts
+tags:
+- cookies
+- strawberry jam
+ingredients:
+- group: Dough
+  items:
+  - name: All-purpose flour
+    quantity: 2.5
+    unit: cup
+    original: 2.5 cups ap flour
+  - name: Baking soda
+    quantity: 0.75
+    unit: tsp
+    original: .75 tsp baking soda
+  - name: Salt
+    quantity: 0.75
+    unit: tsp
+    original: .75 tsp salt
+  - name: Unsalted butter
+    quantity: 1
+    unit: cup
+    original: 1 cup unsalted butter, melted cooled
+    qualifier: melted, cooled
+  - name: Sugar
+    quantity: 1.25
+    unit: cup
+    original: 1.25 cups of sugar
+  - name: Large egg
+    quantity: 1
+    unit: null
+    original: 1 large egg, 1 egg yolk
+  - name: Egg yolk
+    quantity: 1
+    unit: null
+    original: 1 large egg, 1 egg yolk
+  - name: Vanilla
+    quantity: 2
+    unit: tsp
+    original: 2 tsp vanilla
+  - name: Strawberry preserves
+    quantity: 0.5
+    unit: cup
+    original: 1/2 strawberry preserves
+instructions:
+- text: 'Medium bowl: whisk flour, baking soda and salt.'
+- text: 'Large bowl: whisk melted butter and sugar.'
+- text: Add eggs to large bowl and whisk vigorously for 1 minute.
+  timer_seconds: 60
+- text: Add vanilla and continue to whisk for 30 seconds.
+  timer_seconds: 30
+- text: Add dry ingredients to large bowl; gently mix and fold. Fold in strawberry
+    preserves.
+- text: Scoop with ice cream scooper so preserves are on top. Chill overnight.
+- text: Bake in oven at 350°F for 14 minutes on parchment paper; edges should be golden
+    brown.
+  timer_seconds: 840
+  temperature:
+    value: 350
+    unit: F
+notes:
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/strawberry-jam-cookies.jpg

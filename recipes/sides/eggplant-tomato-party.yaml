@@ -1,0 +1,69 @@
+schema_version: 1
+id: eggplant-tomato-party
+name: Eggplant tomato party
+status: published
+category: sides
+tags:
+- lunch
+- dinner
+- vegetable
+- oven
+- dip
+- baked
+ingredients:
+- group: Vegetables
+  items:
+  - name: Eggplant
+    quantity: 1
+    unit: null
+    original: Peel 1 eggplant, cut in slabs like burger thickness
+  - name: Olive oil
+    quantity: null
+    unit: null
+    original: Slather in olive oil; coat heavy with olive oil; add some more olive
+      oil
+    qualifier: measure with your heart
+  - name: Sea salt
+    quantity: null
+    unit: null
+    original: Top with sea salt
+    qualifier: measure with your heart
+  - name: Shallot
+    quantity: 1
+    unit: null
+    original: Slice up 1 shallot
+  - name: Garlic
+    quantity: 4
+    unit: clove
+    original: and 4 garlic as thin as you can
+  - name: Cherry tomatoes
+    quantity: 1
+    unit: package
+    original: a package of cherry tomatoes
+    qualifier: package size unspecified
+  - name: Seasonings
+    quantity: null
+    unit: null
+    original: seasonings you want
+    qualifier: measure with your heart
+instructions:
+- text: Preheat oven to 425°F. Peel 1 eggplant; cut in slabs like burger thickness.
+    Slather in olive oil and top with sea salt.
+  temperature:
+    value: 425
+    unit: F
+- text: Put in oven for 30 (time unit not stated).
+- text: Slice 1 shallot and 4 garlic cloves as thin as you can. Mix with a package
+    of cherry tomatoes; coat heavily with olive oil and seasonings you want.
+- text: Add tomato mixture to eggplant pan at 30-minute mark. Add more olive oil.
+    Cook for 25 (time unit not stated).
+- text: Pull out and mash up.
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/eggplant-tomato-party.jpg

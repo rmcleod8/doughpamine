@@ -1,0 +1,84 @@
+schema_version: 1
+id: sprinkle-cookies-2023
+name: Sprinkle Cookies (2023 version)
+status: published
+category: desserts
+tags:
+- cookies
+- sprinkles
+ingredients:
+- group: Dough
+  items:
+  - name: All-purpose flour
+    quantity: 2
+    unit: cup
+    original: 2 cups (10 ounces) all-purpose flour
+    qualifier: 10 oz in source
+  - name: Baking soda
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon baking soda
+  - name: Salt
+    quantity: 0.5
+    unit: tsp
+    original: 1/2 teaspoon salt
+  - name: Unsalted butter
+    quantity: 0.75
+    unit: cup
+    original: 3/4 cup (1 1/2 sticks) unsalted butter, at room temperature
+    qualifier: 1½ sticks; at room temperature
+  - name: Shortening
+    quantity: 0.25
+    unit: cup
+    original: 1/4 cup shortening
+  - name: Sugar
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup sugar
+  - name: Confectioners' sugar
+    quantity: 0.5
+    unit: cup
+    original: 1/2 cup confectioners' sugar
+  - name: Egg
+    quantity: 1
+    unit: null
+    original: 1 egg
+  - name: Vanilla
+    quantity: 2
+    unit: tsp
+    original: 2 teaspoons vanilla
+- group: Coating
+  items:
+  - name: Rainbow sprinkles
+    quantity: 1
+    unit: cup
+    original: About 1 cup rainbow sprinkles
+    qualifier: about
+instructions:
+- text: Combine flour, baking soda and salt in a medium bowl; set aside. In stand
+    mixer with paddle attachment, cream butter, shortening, sugar, and confectioners’
+    sugar until fluffy, about 3 minutes. Add egg and vanilla and beat to combine.
+    Add dry ingredients and mix until dough comes together. Dough is very soft; wrap
+    in plastic wrap and refrigerate for at least one hour.
+- text: Adjust oven rack to upper and lower-middle positions and preheat oven to 350°F
+    (180°C). Line two rimmed baking sheets with parchment.
+  temperature:
+    value: 350
+    unit: F
+- text: Fill a shallow bowl with sprinkles. Use a 2-ounce cookie scoop to form balls.
+    Roll in sprinkles to cover and transfer to sheets. Bake until golden at edges,
+    about 20 minutes.
+- text: Let cool 5 minutes, then transfer to a wire rack to finish cooling.
+  timer_seconds: 300
+- text: Store in an airtight container for up to 3 days.
+notes:
+- Separate recipe from owner-confirmed Sprinkle Cookies (original Airtable record
+  “Sugar cookies”).
+- The original recipe uses shortening. The chef plans to test margarine instead; the
+  margarine version is not yet tested or the default.
+- 'Chef rating: 4/5'
+source:
+  type: airtable
+  url: null
+  author: null
+image: images/sprinkle-cookies-2023.jpg

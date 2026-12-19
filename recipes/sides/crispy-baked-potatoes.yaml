@@ -1,0 +1,54 @@
+schema_version: 1
+id: crispy-baked-potatoes
+name: Crispy Baked Potatoes
+status: published
+category: sides
+tags:
+- dinner
+- vegetable
+- oven
+ingredients:
+- group: Potatoes
+  items:
+  - name: Russet potatoes
+    quantity: null
+    unit: null
+    original: Russet potatoes
+    qualifier: measure with your heart
+  - name: Salt
+    quantity: null
+    unit: null
+    original: Salt
+    qualifier: measure with your heart
+  - name: Olive oil
+    quantity: null
+    unit: null
+    original: Olive oil
+    qualifier: measure with your heart
+  - name: Butter
+    quantity: null
+    unit: null
+    original: Add salt and butter and put back in oven for 1 hour
+    qualifier: measure with your heart
+instructions:
+- text: Turn the oven to 400°F. Line baking sheet with tin foil.
+  temperature:
+    value: 400
+    unit: F
+- text: Wash potatoes and dry them. Drizzle olive oil on potatoes in a bowl, salt
+    and rub olive oil and salt all over potatoes.
+- text: Put in oven for 1 hour.
+  timer_seconds: 3600
+- text: Slice and use a spoon to scoop the sides. Add salt and butter.
+- text: Put back in oven for 1 hour.
+  timer_seconds: 3600
+notes:
+- For ingredient amounts not specified, measure with your heart; use any specific
+  qualitative guidance in the ingredient list.
+- 'Chef rating: 5/5'
+source:
+  type: airtable
+  url: null
+  author: null
+timing:
+  cook_minutes: 120
