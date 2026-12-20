@@ -419,12 +419,23 @@ document.getElementById("clear-confirm").addEventListener("close", (event) => {
 retryButton.addEventListener("click", () => loadInitialData());
 document.getElementById("share-list").addEventListener("click", async () => {
   const text = plainText();
+  if (navigator.share) {
+    try {
+      await navigator.share({ title: "Doughpamine shopping list", text });
+      status.textContent = "Choose a destination to share your list.";
+      return;
+    } catch (error) {
+      if (error.name === "AbortError") {
+        status.textContent = "Sharing cancelled.";
+        return;
+      }
+    }
+  }
   try {
-    if (navigator.share) await navigator.share({ title: "Doughpamine shopping list", text });
-    else await navigator.clipboard.writeText(text);
-    status.textContent = navigator.share ? "Choose a destination to share your list." : "List copied. Paste it into Notes or another app.";
-  } catch (error) {
-    if (error.name !== "AbortError") status.textContent = "Sharing is unavailable. Use Copy text or Download instead.";
+    await navigator.clipboard.writeText(text);
+    status.textContent = "Sharing is unavailable. List copied; paste it into Notes or another app.";
+  } catch {
+    status.textContent = "Sharing and clipboard are unavailable. Use Download instead.";
   }
 });
 document.getElementById("copy-list").addEventListener("click", async () => {

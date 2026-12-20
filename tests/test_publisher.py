@@ -1,19 +1,29 @@
 import json
+from copy import deepcopy
 
 import pytest
 from bs4 import BeautifulSoup
 from PIL import Image
 
 from publisher.build import build, checked_site_url
+import publisher.build as publisher_build
 from publisher.data import Invalid, collection, load_text, validate
 from scripts.check_site import check_site
 
 
 @pytest.mark.parametrize("url", ["https://example.org/", "https://rmcleod8.github.io/doughpamine/"])
-def test_first_recipe(tmp_path, recipe, write_recipe, url):
+def test_first_recipe(tmp_path, recipe, write_recipe, url, monkeypatch):
+    configured = deepcopy(publisher_build.CONFIG)
+    configured["submitter_ids"] = [19917124]
+    configured["submission_api_origin"] = ""
+    monkeypatch.setattr(publisher_build, "CONFIG", configured)
     write_recipe(recipe)
     site = build(tmp_path, url)
     check_site(site, url)
+    assert json.loads((site / "data/submission-allowlist.json").read_text()) == {
+        "ids": [19917124]
+    }
+    assert 'data-api-origin=""' in (site / "import/index.html").read_text()
     doc = BeautifulSoup((site / "recipes/sprinkle-cookies/index.html").read_text(), "html.parser")
     data = json.loads(doc.select_one('script[type="application/ld+json"]').string)
     assert data["recipeIngredient"] == [
@@ -35,6 +45,23 @@ def test_first_recipe(tmp_path, recipe, write_recipe, url):
     assert not {"cookTime", "prepTime", "totalTime", "recipeYield", "image"}.intersection(data)
     assert "1 hr" in doc.get_text()
     assert "Sprinkle Cookies" in (site / "index.html").read_text()
+
+
+def test_submission_configuration_renders_enabled_api_and_all_ids(
+    tmp_path, recipe, write_recipe, monkeypatch
+):
+    write_recipe(recipe)
+    configured = deepcopy(publisher_build.CONFIG)
+    configured["submitter_ids"] = [19917124, 42]
+    configured["submission_api_origin"] = "https://api.doughpamine.kitchen"
+    monkeypatch.setattr(publisher_build, "CONFIG", configured)
+    site = build(tmp_path, "https://example.org/")
+    assert json.loads((site / "data/submission-allowlist.json").read_text()) == {
+        "ids": [42, 19917124]
+    }
+    assert 'data-api-origin="https://api.doughpamine.kitchen"' in (
+        site / "import/index.html"
+    ).read_text()
 
 
 def test_private_files_and_drafts_excluded(tmp_path, recipe, write_recipe):

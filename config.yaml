@@ -2,6 +2,8 @@ site_name: Doughpamine
 repository: rmcleod8/doughpamine
 # Build for the project URL until a host and custom domain are approved.
 site_url: https://doughpamine.kitchen/
+# Configure only after owner approves the Worker hostname and DNS.
+submission_api_origin: ""
 # Keep the ingredient data independent of decorative artwork.
 illustrations:
   sprinkle-cookies: sprinkle-cookies.jpg

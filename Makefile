@@ -15,6 +15,7 @@ bundle:
 test: bundle
 	npm run check
 	npm test
+	node --test worker/test/*.test.js
 	$(PY) -m pytest -q
 
 validate:
@@ -29,7 +30,7 @@ serve: build
 
 format:
 	.venv/bin/ruff format publisher scripts tests
-	./node_modules/.bin/prettier --write publisher/static/*.css publisher/static/*.js scripts/*.mjs importer tests/browser playwright.config.ts
+	./node_modules/.bin/prettier --write publisher/static/*.css publisher/static/*.js scripts/*.mjs importer tests/browser worker README.md docs/family-submission-auth-design.md playwright.config.ts
 
 .PHONY: browsers browser-test
 browsers:

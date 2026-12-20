@@ -137,6 +137,15 @@ def render(root, output, site_url):
         key=lambda r: (r["name"].casefold(), r["id"]),
     )
     copy_assets(output, recipes)
+    submitters = CONFIG.get("submitter_ids", [])
+    if not isinstance(submitters, list) or any(
+        type(identity) is not int or identity <= 0 for identity in submitters
+    ):
+        raise Invalid("Invalid recipe submitter allowlist.")
+    json_file(output / "data/submission-allowlist.json", {"ids": sorted(set(submitters))})
+    api_origin = CONFIG.get("submission_api_origin", "")
+    if api_origin not in ("", "https://api.doughpamine.kitchen"):
+        raise Invalid("Invalid submission API origin.")
     counts = Counter(r["category"] for r in recipes)
     env = Environment(
         loader=FileSystemLoader(PUBLIC / "templates"),
@@ -147,6 +156,7 @@ def render(root, output, site_url):
         site=CONFIG["site_name"],
         base=base,
         repository=CONFIG["repository"],
+        submission_api_origin=api_origin,
         categories=CATEGORIES,
         counts=counts,
         ingredient_line=ingredient_line,
