@@ -1,0 +1,88 @@
+schema_version: 1
+id: sourdough-discard-lemon-bars
+name: Sourdough Discard Lemon Bars
+status: published
+category: desserts
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - name: Shortbread Crust
+    quantity: null
+    unit: null
+    original: Shortbread Crust
+  - original: 150 grams unsalted butter, softened or melty, about 11 Tablespoons
+    quantity: 150
+    display_quantity: '150'
+    unit: g
+    name: unsalted butter, softened or melty, about 11 Tablespoons
+  - original: 75 grams granulated sugar, about 1/3 cup plus 1 Tablespoon
+    quantity: 75
+    display_quantity: '75'
+    unit: g
+    name: granulated sugar, about 1/3 cup plus 1 Tablespoon
+  - original: 50 grams sourdough discard, 100% hydration, about 3 Tablespoons, see recipe notes
+    quantity: 50
+    display_quantity: '50'
+    unit: g
+    name: sourdough discard, 100% hydration, about 3 Tablespoons, see recipe notes
+  - original: 6 grams vanilla extract, about 1 1/2 teaspoons
+    quantity: 6
+    display_quantity: '6'
+    unit: g
+    name: vanilla extract, about 1 1/2 teaspoons
+  - original: 3 grams salt, about 1/2 teaspoon
+    quantity: 3
+    display_quantity: '3'
+    unit: g
+    name: salt, about 1/2 teaspoon
+  - original: 210 grams all-purpose flour, about 1 1/2 cups
+    quantity: 210
+    display_quantity: '210'
+    unit: g
+    name: all-purpose flour, about 1 1/2 cups
+  - original: Creamy Lemon Bar Filling
+    name: Creamy Lemon Bar Filling
+    quantity: null
+    unit: null
+  - original: 3 large eggs, about 150 grams
+    quantity: 3
+    display_quantity: '3'
+    unit: null
+    name: large eggs, about 150 grams
+  - original: 200 grams granulated sugar, about 1 cup
+    quantity: 200
+    display_quantity: '200'
+    unit: g
+    name: granulated sugar, about 1 cup
+  - original: 60 grams sourdough discard, 100% hydration, about 1/4 cup, see recipe notes
+    quantity: 60
+    display_quantity: '60'
+    unit: g
+    name: sourdough discard, 100% hydration, about 1/4 cup, see recipe notes
+  - original: 6 grams lemon zest, zest from one large lemon, about 1 Tablespoon
+    quantity: 6
+    display_quantity: '6'
+    unit: g
+    name: lemon zest, zest from one large lemon, about 1 Tablespoon
+  - original: 110 grams freshly squeezed lemon juice, juice from 2 large lemons, about 1/2 cup
+    quantity: 110
+    display_quantity: '110'
+    unit: g
+    name: freshly squeezed lemon juice, juice from 2 large lemons, about 1/2 cup
+  - original: 80 grams milk, whole or 2%, about 1/3 cup
+    quantity: 80
+    display_quantity: '80'
+    unit: g
+    name: milk, whole or 2%, about 1/3 cup
+instructions:
+- text: Shortbread Crust
+- text: Pre-heat the oven to 325ºF. Line an 8 by 8 pan with parchment paper.
+- text: To a medium-sized bowl add softened/melty butter and granulated sugar. Mix with a hand mixer for about a minute, scraping down the sides as needed until light and fluffy. Add the sourdough discard and mix again until the discard is completely incorporated into the butter/sugar mixture. Add vanilla extract and salt. Mix again. Add the flour and mix until soft chunks of dough form.
+- text: Pour the dough into the lined baking pan. Use your fingers to press the mixture into an even layer on the bottom of the pan. Prick the shortbread crust with a fork and bake for 25-30 minutes until the edges start to brown and the shortbread crust is baked through.
+- text: Creamy Lemon Bar Filling
+- text: While the crust bakes, whisk together the eggs and sugar in a small bowl. Add the sourdough discard and whisk completely until smooth. This is an important step – the sourdough discard should be completely broken down and incorporated before adding the rest of the ingredients. 2. Zest in a lemon and pour in the freshly squeezed lemon juice. Whisk to combine. Pour in the milk and whisk.
+- text: As soon as the shortbread crust comes out of the oven, pour the lemon bar filling over the top of the bars. It is normal for this filling to be very liquidy when you pour it in. Don't panic! Bake the bars for 30-35 minutes until the middle of the bars is set with no jiggles or wobbles in the middle.
+- text: Let bars cool for about 1 hour at room temperature. Then place the entire pan of bars into the refrigerator to chill for about 2 hours or overnight. Once bars are chilled, they can be sliced into squares and dusted with powdered sugar – right before serving. Enjoy!
+notes:
+- https://amybakesbread.com/sourdough-lemon-bars/#wprm-recipe-container-27027
