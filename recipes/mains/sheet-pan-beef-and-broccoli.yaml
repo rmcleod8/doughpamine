@@ -1,0 +1,83 @@
+schema_version: 1
+id: sheet-pan-beef-and-broccoli
+name: Sheet Pan Beef and Broccoli
+status: published
+category: mains
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 1 cup basmati rice
+    quantity: 1
+    display_quantity: '1'
+    unit: cup
+    name: basmati rice
+  - original: 1 1/2 pounds New York strip steak, cut into 1-inch chunks
+    quantity: 1.5
+    display_quantity: 1 1/2
+    unit: lb
+    name: New York strip steak, cut into 1-inch chunks
+  - original: 3 tablespoons reduced sodium soy sauce, divided
+    quantity: 3
+    display_quantity: '3'
+    unit: tbsp
+    name: reduced sodium soy sauce, divided
+  - original: 2 tablespoons plus 2 teaspoons brown sugar, divided
+    quantity: 2
+    display_quantity: '2'
+    unit: tbsp
+    name: plus 2 teaspoons brown sugar, divided
+  - original: 2 heads broccoli, cut into florets (about 8 cups)
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: heads broccoli, cut into florets (about 8 cups)
+  - original: 2 teaspoons toasted sesame oil
+    quantity: 2
+    display_quantity: '2'
+    unit: tsp
+    name: toasted sesame oil
+  - original: 3 cloves garlic, minced
+    quantity: 3
+    display_quantity: '3'
+    unit: clove
+    name: garlic, minced
+  - original: 1 teaspoon freshly grated ginger
+    quantity: 1
+    display_quantity: '1'
+    unit: tsp
+    name: freshly grated ginger
+  - original: 1/4 teaspoon crushed red pepper flakes
+    quantity: 0.25
+    display_quantity: 1/4
+    unit: tsp
+    name: crushed red pepper flakes
+  - original: 2 green onions, thinly sliced
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: green onions, thinly sliced
+  - original: 1 tablespoon toasted sesame seeds
+    quantity: 1
+    display_quantity: '1'
+    unit: tbsp
+    name: toasted sesame seeds
+instructions:
+- text: In a large saucepan of 2 cups water, cook rice according to package instructions; set aside.
+- text: Preheat oven to 450 degrees F. Lightly oil a baking sheet or coat with nonstick spray.
+  temperature:
+    value: 450
+    unit: F
+- text: In a large bowl, combine steak, 1 tablespoon soy sauce and 2 teaspoons brown sugar. Place steak and broccoli in a single layer onto the prepared baking sheet.
+- text: Place into oven and bake until steak is browned and broccoli is just tender, about 16-18 minutes.
+- text: In a small saucepan over medium low heat, combine sesame oil, garlic, ginger, red pepper flakes, remaining 2 tablespoons soy sauce and remaining 2 tablespoons brown sugar. Bring to a boil; reduce heat and simmer, stirring constantly, until slightly thickened, about 2-3 minutes.
+- text: Serve steak and broccoli immediately with rice, drizzled with soy sauce mixture and garnished with green onions and sesame seeds, if desired.
+notes: []
+yield:
+  quantity: 4
+  unit: servings
+  display_quantity: '4'
+timing:
+  prep_minutes: 10
+  cook_minutes: 20
+  total_minutes: 30
