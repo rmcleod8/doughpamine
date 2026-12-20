@@ -1,0 +1,70 @@
+schema_version: 1
+id: turkey-brine
+name: Turkey Brine
+status: published
+category: other
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 1 1/2 gal Ice water (lots of ice)
+    quantity: 1.5
+    display_quantity: 1 1/2
+    unit: gallon
+    name: Ice water (lots of ice)
+  - original: 1/2 gal Hot tap water
+    quantity: 0.5
+    display_quantity: 1/2
+    unit: gallon
+    name: Hot tap water
+  - original: 2 cups Dark brown sugar
+    quantity: 2
+    display_quantity: '2'
+    unit: cup
+    name: Dark brown sugar
+  - original: 1 1/2 cups Kosher salt
+    quantity: 1.5
+    display_quantity: 1 1/2
+    unit: cup
+    name: Kosher salt
+  - original: 1/4 cup Old Bay seasoning (available in most grocery stores)
+    quantity: 0.25
+    display_quantity: 1/4
+    unit: cup
+    name: Old Bay seasoning (available in most grocery stores)
+  - original: 1 tsp Chinese five spice (Asian section of most grocery stores -- I like the Sun Luck brand)
+    quantity: 1
+    display_quantity: '1'
+    unit: tsp
+    name: Chinese five spice (Asian section of most grocery stores -- I like the Sun Luck brand)
+  - original: Juice of 2 lemons
+    name: Juice of 2 lemons
+    quantity: null
+    unit: null
+  - original: Juice of 2 oranges
+    name: Juice of 2 oranges
+    quantity: null
+    unit: null
+  - name: Extra ice
+    quantity: null
+    unit: null
+    original: Extra ice as needed
+    qualifier: as needed
+instructions:
+- text: Get a clean food-safe five-gallon bucket, wash it, then sanitized it with a gallon of water and a capful of bleach.
+- text: Make the ice water in the bucket.
+- text: Bring the tap water to a boil in a stock pot or large pan.
+- text: Remove the pan from the heat and add the salt, sugar, citrus juice and all of the seasonings.
+- text: Let the seasoning mixture sit in the pan, stirring occasionally, until all of the salt and sugar are dissolved.
+- text: Add the water and seasoning mixture to the ice water in the bucket.
+- text: Gently submerge the turkey in the brine, breast-side-down. Oh, and make sure you've removed both pouches of innards.
+- text: 'Note: It must be completely submerged, so add more ice and water if necessary. If the turkey tends to float, you can seal a rock in a zip-top bag and stuff it in the cavity.'
+- text: Set the bucket in the coldest place you can find (I put mine outside or in the garage), cover with foil, wrap with a sleeping bag or blankets, and let sit at least 12 and up to 24 hours.
+- text: 'Caution: For food safety it''s critical that the brine be kept at or under 40º throughout the entire brining process, so check the ice and add more as needed.'
+- text: An hour before you're ready to cook the turkey, lift it gently and slowly from the brine, allowing it to drain completely. I turn it over just to make sure.
+- text: Pat the turkey dry with paper towels.
+- text: Rub the skin with canola oil and roast or smoke as desired.
+notes:
+- If you can't find the Chinese five spice, just use allspice.
+- This recipe is scaled for a 14-16 pound turkey. You will need to scale it up for larger birds.
+- A good time guideline is 45 minutes per pound.
