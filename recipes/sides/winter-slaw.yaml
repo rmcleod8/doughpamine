@@ -2,7 +2,7 @@ schema_version: 1
 id: winter-slaw
 name: Winter Slaw
 status: published
-category: other
+category: sides
 tags: []
 ingredients:
 - group: Ingredients
