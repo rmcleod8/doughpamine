@@ -1,0 +1,39 @@
+schema_version: 1
+id: the-art-of-perfect-caputo-pizzeria-crust-recipe
+name: The Art of Perfect Caputo Pizzeria Crust Recipe
+status: published
+category: bread
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 500gr(2cups) 00 flour
+    name: 500gr(2cups) 00 flour
+    quantity: null
+    unit: null
+  - original: 325gr(1 1/3cups) water (65% hydration)
+    name: 325gr(1 1/3cups) water (65% hydration)
+    quantity: null
+    unit: null
+  - original: 10gr(2 tsp)salt
+    name: 10gr(2 tsp)salt
+    quantity: null
+    unit: null
+  - original: 3gr(½ tsp) dry active yeast
+    name: 3gr(½ tsp) dry active yeast
+    quantity: null
+    unit: null
+instructions:
+- text: Mix dry together, add water - stand mixer for 2 minutes on low
+  timer_seconds: 120
+- text: Let it rest for 10 to absorb water
+- text: Mix again for 5 minutes at medium speed
+  timer_seconds: 300
+- text: Then low for 2 minutes
+  timer_seconds: 120
+- text: Shape dough into ball and place in lightly oiled bowl
+- text: Let rest for 2 hours
+  timer_seconds: 7200
+- text: Press air out of dough and split into smaller pieces 4-5 pieces
+- text: Shape each piece of dough into a ball. Gently shape your dough into a ball, then stretch the top of the ball down and around the rest of the ball, until the outer layer wraps around the other side. Pinch the two ends together to make a smooth ball with a tight outer "skin." Set your ball seam-side down where it can rest. Dust your pizza balls with flour, and store them under a damp towel, in a proofing tray, or under plastic wrap. This will prevent the outside of the ball from drying out and creating a crust. The top of the pizza ball should be soft and silky. Your pizza balls will need to rest for about an hour to become soft and elastic, so that they can be easily stretched into a thin crust pizza. If you don’t need your pizza balls for a few hours, refrigerate them, and bring them back out of the refrigerator an hour before you want to use them. Overnight refrigeration helps the dough develop more flavor, and a fully developed dough browns better in your oven.
+notes: []
