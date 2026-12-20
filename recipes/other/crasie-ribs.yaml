@@ -1,0 +1,41 @@
+schema_version: 1
+id: crasie-ribs
+name: Crasie Ribs
+status: published
+category: other
+tags: []
+ingredients:
+- group: so it all depends on how much meat you have but the ratio is
+  items:
+  - original: Flanken cut short ribs
+    name: Flanken cut short ribs
+    quantity: null
+    unit: null
+  - original: 1 cup sugar
+    quantity: 1
+    display_quantity: '1'
+    unit: cup
+    name: sugar
+  - original: 3/4 cup soy sauce
+    quantity: 0.75
+    display_quantity: 3/4
+    unit: cup
+    name: soy sauce
+  - original: Ginger ( peel skin then take a spoon and scrap it to get juice out ) slice
+    name: Ginger ( peel skin then take a spoon and scrap it to get juice out ) slice
+    quantity: null
+    unit: null
+  - name: Green onion
+    quantity: null
+    unit: null
+    original: Green onion
+  - original: mince garlic 1 tablespoon
+    name: mince garlic 1 tablespoon
+    quantity: null
+    unit: null
+instructions:
+- text: -mix real well until most of the sugar dissolves
+- text: only needs to marinate for like minimum 30-45 minutes. longest like 1.5-2 hrs.
+- text: Grill until pork safe temp
+- text: just keep in mind there is sugar in it so the fire will burn.
+notes: []
