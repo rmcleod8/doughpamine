@@ -1,0 +1,54 @@
+schema_version: 1
+id: winter-slaw
+name: Winter Slaw
+status: published
+category: other
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: ½ pound large kale leaves, center rib removed (6 to 8 leaves)
+    quantity: 0.5
+    display_quantity: ½
+    unit: lb
+    name: large kale leaves, center rib removed (6 to 8 leaves)
+  - original: 6 ounces Brussels sprouts, trimmed, halved, and cored
+    quantity: 6
+    display_quantity: '6'
+    unit: oz
+    name: Brussels sprouts, trimmed, halved, and cored
+  - original: ½ small head radicchio, cored
+    quantity: 0.5
+    display_quantity: ½
+    unit: null
+    name: small head radicchio, cored
+  - original: ¼ cup freshly squeezed lemon juice (2 lemons)
+    quantity: 0.25
+    display_quantity: ¼
+    unit: cup
+    name: freshly squeezed lemon juice (2 lemons)
+  - original: ½ cup good olive oil
+    quantity: 0.5
+    display_quantity: ½
+    unit: cup
+    name: good olive oil
+  - original: Kosher salt and freshly ground black pepper
+    name: Kosher salt and freshly ground black pepper
+    quantity: null
+    unit: null
+  - original: 1 (6-ounce) chunk good Parmesan cheese
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: (6-ounce) chunk good Parmesan cheese
+  - original: 1 cup dried cranberries
+    quantity: 1
+    display_quantity: '1'
+    unit: cup
+    name: dried cranberries
+instructions:
+- text: With a very sharp chef’s knife, cut the kale, Brussels sprouts, and radicchio crosswise in thin shreds, as you would cut cabbage for coleslaw, and place them in a large bowl.
+- text: In a small bowl or liquid measuring cup, whisk together the lemon juice, olive oil, 1 teaspoon salt, and ½ teaspoon pepper. Pour enough dressing on the salad to just moisten it, reserving the rest.
+- text: Shave the Parmesan in big shards with a vegetable peeler. Add the cheese and dried cranberries to the salad and toss it carefully to avoid breaking up the cheese. Check for seasonings, add more vinaigrette, if necessary, and serve cold or at room temperature.
+notes:
+- https://barefootcontessa.com/recipes/winter-slaw
