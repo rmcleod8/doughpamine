@@ -1,0 +1,84 @@
+schema_version: 1
+id: polpette-di-melanzane
+name: polpette di melanzane
+status: published
+category: mains
+tags:
+- eggplant
+ingredients:
+- group: Ingredients
+  items:
+  - original: 2 medium-large eggplants, peeled and cubed
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: medium-large eggplants, peeled and cubed
+  - original: 2 tbsp olive oil for roasting
+    quantity: 2
+    display_quantity: '2'
+    unit: tbsp
+    name: olive oil for roasting
+  - original: 1 large egg
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: large egg
+  - original: 100 g plain breadcrumbs, plus extra for coating
+    quantity: 100
+    display_quantity: '100'
+    unit: g
+    name: plain breadcrumbs, plus extra for coating
+  - original: 75 g freshly grated Pecorino Romano
+    quantity: 75
+    display_quantity: '75'
+    unit: g
+    name: freshly grated Pecorino Romano
+  - original: 3 garlic cloves, finely minced
+    quantity: 3
+    display_quantity: '3'
+    unit: null
+    name: garlic cloves, finely minced
+  - original: ¼ cup fresh parsley, chopped
+    quantity: 0.25
+    display_quantity: ¼
+    unit: cup
+    name: fresh parsley, chopped
+  - original: 6–8 fresh basil leaves, chopped
+    quantity:
+      min: 6
+      max: 8
+    display_quantity: 6–8
+    unit: null
+    name: fresh basil leaves, chopped
+  - original: ½ tsp black pepper
+    quantity: 0.5
+    display_quantity: ½
+    unit: tsp
+    name: black pepper
+  - name: Salt
+    quantity: null
+    unit: null
+    original: Salt to taste
+    qualifier: to taste
+  - original: '- Neutral oil for frying'
+    name: '- Neutral oil for frying'
+    quantity: null
+    unit: null
+instructions:
+- text: '**Roast** – Toss the eggplant with olive oil and a little salt. Roast at **425°F for 30–40 minutes**, tossing halfway through, until golden and very tender.'
+  temperature:
+    value: 425
+    unit: F
+- text: '**Cool and drain** – Let cool and gently squeeze out any excess moisture.'
+- text: '**Mash** – Roughly mash with a fork, leaving some texture.'
+- text: '**Mix** – Incorporate the egg, Pecorino, garlic, herbs, pepper and breadcrumbs. Start with 75 g of breadcrumbs and add more as needed.'
+- text: '**Rest** – Refrigerate for 30–60 minutes to allow the breadcrumbs to hydrate and the mixture to firm up.'
+- text: '**Shape** – Roll into golf-ball-sized meatballs and lightly coat in additional breadcrumbs.'
+- text: '**Fry** – Heat about ½ inch of oil to **350°F**. Fry for 4–6 minutes total, turning until golden brown all around and cooked through.'
+- text: A few things I'd recommend
+- text: '**Start with one egg.** Eggplant already contains considerable moisture.'
+- text: Go easy on the salt because of the Pecorino.
+- text: Fry one test meatball before committing the entire batch. If it falls apart, add more breadcrumbs.
+- text: If serving with marinara, spoon the sauce underneath them to preserve the crispy exterior.
+- text: 'Optional upgrade: Stuff each meatball with a small cube of low-moisture mozzarella before breading and frying. That would be fantastic.'
+notes: []
