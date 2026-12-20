@@ -1,0 +1,37 @@
+schema_version: 1
+id: batched-espresso-martini
+name: Batched Espresso Martini
+status: published
+category: drinks
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 1 1/2 cup espresso
+    quantity: 1.5
+    display_quantity: 1 1/2
+    unit: cup
+    name: espresso
+  - original: 1 1/2 cup tequila or vodka or white rum
+    quantity: 1.5
+    display_quantity: 1 1/2
+    unit: cup
+    name: tequila or vodka or white rum
+  - original: 1/2 cup coffee liquer
+    quantity: 0.5
+    display_quantity: 1/2
+    unit: cup
+    name: coffee liquer
+  - original: 1/4 cup agave
+    quantity: 0.25
+    display_quantity: 1/4
+    unit: cup
+    name: agave
+  - original: 1/2 cup water
+    quantity: 0.5
+    display_quantity: 1/2
+    unit: cup
+    name: water
+instructions:
+- text: Stir to combine, store in bottles - fill half way up (so we can shake and create froth), put in freezer
+notes: []
