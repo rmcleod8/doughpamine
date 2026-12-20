@@ -245,7 +245,7 @@ test("shopping list share falls back to clipboard and download has readable cont
   expect(contents).toContain("sprinkles");
 });
 
-test("failed native sharing copies the list when clipboard is available", async ({
+test("failed native sharing leaves clipboard copy for its own user tap", async ({
   page,
 }) => {
   await page.addInitScript(() => {
@@ -266,10 +266,31 @@ test("failed native sharing copies the list when clipboard is available", async 
   });
   await page.goto("shopping-list/");
   await page.getByRole("button", { name: "Share list" }).click();
-  await expect(page.getByRole("status")).toContainText("List copied");
+  await expect(page.getByRole("status")).toContainText(
+    "could not open the share menu (Error)",
+  );
+  expect(
+    await page.evaluate(() => (window as any).__copiedAfterShareFailure),
+  ).toBeUndefined();
+  await page.getByRole("button", { name: "Copy text" }).click();
+  await expect(page.getByRole("status")).toContainText("Shopping list copied");
   expect(
     await page.evaluate(() => (window as any).__copiedAfterShareFailure),
   ).toContain("Doughpamine shopping list");
+});
+
+test("share tap immediately reports that the native menu is opening", async ({
+  page,
+}) => {
+  await page.addInitScript(() => {
+    Object.defineProperty(navigator, "share", {
+      configurable: true,
+      value: () => new Promise<void>(() => {}),
+    });
+  });
+  await page.goto("shopping-list/");
+  await page.getByRole("button", { name: "Share list" }).click();
+  await expect(page.getByRole("status")).toHaveText("Opening the share menu…");
 });
 
 test("shopping list refreshes selections changed in another tab", async ({
