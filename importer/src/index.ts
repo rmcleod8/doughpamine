@@ -21,6 +21,12 @@ import { phases } from "./types";
 
 const original = byId<HTMLTextAreaElement>("original");
 const format = byId<HTMLSelectElement>("format");
+if (new URLSearchParams(location.search).get("auth") === "denied") {
+  const message = byId("error");
+  message.textContent =
+    "That GitHub account is not authorized to submit recipes. Contact the cookbook owner.";
+  message.hidden = false;
+}
 let current: AdapterResult | undefined;
 let lastFormat = "";
 let revision: string | undefined;

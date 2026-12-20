@@ -4,7 +4,7 @@
   <script src="{{ base }}assets/import.js" defer></script>
 {% endblock %}
 {% block body %}
-  <div id="importer" class="workspace" data-repository="{{ repository }}">
+  <div id="importer" class="workspace" data-repository="{{ repository }}" data-api-origin="{{ submission_api_origin }}">
     <ol class="progress" aria-label="Recipe progress">
       <li aria-current="step">1 &nbsp; Paste</li><li>2 &nbsp; Review</li><li>3 &nbsp; Preview</li>
     </ol>
