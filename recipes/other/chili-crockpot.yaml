@@ -1,0 +1,74 @@
+schema_version: 1
+id: chili-crockpot
+name: Chili crockpot
+status: published
+category: other
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: 1lb Ground beef
+    quantity: 1
+    display_quantity: '1'
+    unit: lb
+    name: Ground beef
+  - original: 1 Sweet onion
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: Sweet onion
+  - original: 1 Poblano chili
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: Poblano chili
+  - original: 2.5 cups of beef stock
+    quantity: 2.5
+    display_quantity: '2.5'
+    unit: cup
+    name: beef stock
+  - original: 16oz Red kidney beans
+    quantity: 16
+    display_quantity: '16'
+    unit: oz
+    name: Red kidney beans
+  - original: 16oz Black beans
+    quantity: 16
+    display_quantity: '16'
+    unit: oz
+    name: Black beans
+  - original: 15oz Crush tomatoes
+    quantity: 15
+    display_quantity: '15'
+    unit: oz
+    name: Crush tomatoes
+  - original: 14.5oz Diced tomatoes
+    quantity: 14.5
+    display_quantity: '14.5'
+    unit: oz
+    name: Diced tomatoes
+  - name: Chili powder
+    quantity: null
+    unit: null
+    original: Chili powder
+  - name: Smoked paprika
+    quantity: null
+    unit: null
+    original: Smoked paprika
+  - original: Sour cream - for topping
+    name: Sour cream - for topping
+    quantity: null
+    unit: null
+  - original: Green onions - for topping
+    name: Green onions - for topping
+    quantity: null
+    unit: null
+  - original: 2 Potatoes (diced)
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: Potatoes (diced)
+instructions:
+- text: slow cooker on low for 6 hours
+  timer_seconds: 21600
+notes: []
