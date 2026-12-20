@@ -1,0 +1,65 @@
+schema_version: 1
+id: tucci-ragu
+name: Tucci Ragu
+status: published
+category: mains
+tags: []
+ingredients:
+- group: Ingredients
+  items:
+  - original: ¼ cup olive oil
+    quantity: 0.25
+    display_quantity: ¼
+    unit: cup
+    name: olive oil
+  - original: 1 pound stewing beef, trimmed of fat, rinsed, patted dry and cut into pieces
+    quantity: 1
+    display_quantity: '1'
+    unit: lb
+    name: stewing beef, trimmed of fat, rinsed, patted dry and cut into pieces
+  - original: 1 pound country-style spareribs, trimmed of fat, rinsed, patted dry and cut in half
+    quantity: 1
+    display_quantity: '1'
+    unit: lb
+    name: country-style spareribs, trimmed of fat, rinsed, patted dry and cut in half
+  - original: 1 cup coarsely chopped onions
+    quantity: 1
+    display_quantity: '1'
+    unit: cup
+    name: coarsely chopped onions
+  - original: 3 cloves garlic, coarsely chopped
+    quantity: 3
+    display_quantity: '3'
+    unit: clove
+    name: garlic, coarsely chopped
+  - original: ½ cup dry red wine
+    quantity: 0.5
+    display_quantity: ½
+    unit: cup
+    name: dry red wine
+  - original: 1 6-ounce can tomato paste
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: 6-ounce can tomato paste
+  - original: 8 cups whole plum tomatoes (about two 35-ounce cans), passed through a food mill or puréed in a blender or food processor
+    quantity: 8
+    display_quantity: '8'
+    unit: cup
+    name: whole plum tomatoes (about two 35-ounce cans), passed through a food mill or puréed in a blender or food processor
+  - original: 3 fresh basil leaves
+    quantity: 3
+    display_quantity: '3'
+    unit: null
+    name: fresh basil leaves
+  - original: 1 tablespoon chopped fresh oregano leaves, or 1 teaspoon dried
+    quantity: 1
+    display_quantity: '1'
+    unit: tbsp
+    name: chopped fresh oregano leaves, or 1 teaspoon dried
+instructions:
+- text: In a stew pot over medium-high heat, warm olive oil. Sear stewing beef until brown on all sides, about 10 minutes. Remove from pot, set aside in a bowl.
+- text: Add spareribs to pot and sear until brown on all sides, about 10 minutes. Remove ribs and set aside in bowl with stewing beef. (If your pot is big enough to hold all the meat in a single layer, it may be cooked at the same time.)
+- text: Stir onions and garlic into pot. Reduce heat to low and cook until onions begin to soften, about 5 minutes. Stir in wine, scraping bottom of the pot clean. Add tomato paste to pot. Pour 1/2 cup warm water into tomato paste can to loosen any residual paste and then pour into pot. Cook to warm the paste through, about 2 minutes. Add tomatoes along with additional 1 cup warm water. Stir in basil and oregano. Cover with lid slightly askew and simmer about 30 minutes.
+- text: Return meat to pot, along with any juices that accumulated in bowl. Cover with lid slightly askew and simmer, stirring frequently, until meat is very tender and tomatoes are cooked, about 2 hours. Warm water may be added to sauce, in 1/2-cup portions, if sauce becomes too thick.
+notes: []
