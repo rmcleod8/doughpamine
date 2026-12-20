@@ -2,7 +2,7 @@ schema_version: 1
 id: chili-crockpot
 name: Chili crockpot
 status: published
-category: other
+category: mains
 tags: []
 ingredients:
 - group: Ingredients
