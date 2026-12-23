@@ -86,6 +86,121 @@ test("review, resolve, reorder and export without an upload", async ({
   expect(errors).toEqual([]);
 });
 
+async function printedPhoto(
+  page: import("@playwright/test").Page,
+  title = "Lemon Cake",
+) {
+  return page.evaluate((title) => {
+    const canvas = document.createElement("canvas");
+    canvas.width = 1800;
+    canvas.height = 700;
+    const context = canvas.getContext("2d")!;
+    context.fillStyle = "white";
+    context.fillRect(0, 0, canvas.width, canvas.height);
+    context.fillStyle = "black";
+    context.font = "bold 76px Arial";
+    context.fillText(title, 70, 140);
+    context.font = "54px Arial";
+    context.fillText("1 1/2 cups flour", 70, 270);
+    context.fillText("350 degrees F", 70, 390);
+    context.fillText("Bake 9 to 11 minutes", 70, 510);
+    return canvas.toDataURL("image/png").split(",")[1];
+  }, title);
+}
+test("loads OCR only on request and reads a local printed recipe image", async ({
+  page,
+}) => {
+  const ocrRequests: string[] = [];
+  page.on("request", (request) => {
+    if (request.url().includes("/assets/ocr/")) ocrRequests.push(request.url());
+    expect(request.url()).not.toMatch(/github\.com|jsdelivr|unpkg/);
+  });
+  await page.goto("./");
+  await page.goto("recipes/sprinkle-cookies/");
+  await page.goto("import/");
+  const storage = () =>
+    page.evaluate(async () => [
+      JSON.stringify(localStorage),
+      JSON.stringify(sessionStorage),
+      typeof indexedDB.databases === "function"
+        ? await indexedDB.databases()
+        : [],
+    ]);
+  const before = await storage();
+  const origin = new URL(page.url()).origin;
+  const unexpected: string[] = [];
+  page.context().on("request", (request) => {
+    const url = new URL(request.url());
+    if (url.protocol === "blob:" || url.protocol === "data:") return;
+    if (
+      url.origin !== origin ||
+      request.method() !== "GET" ||
+      url.search ||
+      !/\/assets\/ocr\/(entry\.js|7\.0\.0\/(worker\.min\.js|eng\.traineddata\.gz|tesseract-core-(?:(?:relaxed)?simd-)?lstm\.wasm\.js))$/.test(
+        url.pathname,
+      )
+    )
+      unexpected.push(url.pathname);
+  });
+  await expect.poll(() => ocrRequests.length).toBe(0);
+  await page.getByText("Scan a photo").click();
+  const image = await printedPhoto(page);
+  await page.locator("#scan-files").setInputFiles({
+    name: "recipe.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(image, "base64"),
+  });
+  await expect(page.locator(".scan-thumbnail")).toHaveCount(1);
+  await page.locator("#scan-files").setInputFiles({
+    name: "second.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(await printedPhoto(page, "Lemon Icing"), "base64"),
+  });
+  await expect(page.locator(".scan-thumbnail")).toHaveCount(2);
+  await page.getByRole("button", { name: "Move earlier: Page 2" }).click();
+  await expect(
+    page.getByRole("button", { name: "Extract text" }),
+  ).toBeEnabled();
+  await page.getByRole("button", { name: "Extract text" }).click();
+  await expect(page.locator("#scan-result")).toBeVisible({ timeout: 120_000 });
+  const extracted = (
+    await page.locator("#scan-text").inputValue()
+  ).toLowerCase();
+  expect(extracted).toMatch(/^lemon icing[\s\S]+\n\nlemon cake/);
+  expect(extracted).toContain("1 1/2 cups flour");
+  expect(extracted).toContain("350 degrees f");
+  expect(extracted).toContain("9 to 11 minutes");
+  expect(extracted).toContain("bake");
+  expect(ocrRequests.some((url) => url.endsWith("/worker.min.js"))).toBe(true);
+  expect(ocrRequests.some((url) => url.endsWith("/eng.traineddata.gz"))).toBe(
+    true,
+  );
+  expect(
+    ocrRequests.every(
+      (url) => new URL(url).origin === new URL(page.url()).origin,
+    ),
+  ).toBe(true);
+  await page.locator("#original").fill("Keep existing");
+  const corrected =
+    "Lemon Cake\nCategory: Desserts\nIngredients\n1 ½ cups flour\nInstructions\n1. Bake at 350°F for 9–11 minutes.";
+  await page.locator("#scan-text").fill(corrected);
+  page.once("dialog", (dialog) => dialog.dismiss());
+  await page.locator("#scan-use").click();
+  await expect(page.locator("#original")).toHaveValue("Keep existing");
+  page.once("dialog", (dialog) => dialog.accept());
+  await page.locator("#scan-use").click();
+  await expect(page.locator("#original")).toHaveValue(corrected);
+  await page.locator("#parse").click();
+  await page.getByRole("button", { name: "Preview recipe" }).click();
+  const yaml = await page.getByLabel("Recipe YAML").inputValue();
+  expect(parse(yaml).ingredients[0].items[0].original).toBe("1 ½ cups flour");
+  expect(await page.getByLabel("Issue body").inputValue()).not.toMatch(
+    /recipe\.png|degrees F|base64/,
+  );
+  expect(await storage()).toEqual(before);
+  expect(unexpected).toEqual([]);
+});
+
 test("edit the published file, preserve the ID and every unchanged value", async ({
   page,
 }) => {
@@ -422,4 +537,54 @@ test("signed-in user can sign out before submitting", async ({ page }) => {
   await page.getByRole("button", { name: "Sign out" }).click();
   await expect(page.getByRole("status").first()).toContainText("Signed out");
   expect(submitted).toBe(false);
+});
+
+test("scans preserve drafts through cancellation, page changes and worker failure", async ({
+  page,
+}) => {
+  await page.goto("import/");
+  await page.locator("#original").fill("Existing draft");
+  await page.getByText("Scan a photo").click();
+  const file = {
+    name: "private-card.png",
+    mimeType: "image/png",
+    buffer: Buffer.from(await printedPhoto(page), "base64"),
+  };
+  const picker = page.locator("#scan-files");
+  const status = page.locator("#scan-status");
+  await picker.setInputFiles({ ...file, buffer: Buffer.from("<svg></svg>") });
+  await expect(status).toContainText("screenshot");
+  await picker.setInputFiles(Array(4).fill(file));
+  await expect(status).toContainText("no more than 3");
+  await picker.setInputFiles([file, file]);
+  await page
+    .getByRole("button", { name: "Rotate 90° clockwise: Page 2" })
+    .click();
+  await page.getByRole("button", { name: "Move earlier: Page 2" }).click();
+  await expect(page.locator(".scan-thumbnail").first()).toHaveClass(/turn-1/);
+  await page.getByRole("button", { name: "Remove Page 1" }).click();
+  await expect(page.locator(".scan-thumbnail")).toHaveCount(1);
+  await page.setViewportSize({ width: 320, height: 700 });
+  await page.getByText("Enlarge Page 1").click();
+  await fits(page);
+  await accessible(page);
+  const worker = "**/ocr/7.0.0/worker.min.js";
+  await page.route(worker, (route) =>
+    route.fulfill({
+      contentType: "text/javascript",
+      body: "self.onmessage = () => {}",
+    }),
+  );
+  await page.locator("#scan-extract").click();
+  await page.locator("#scan-cancel").click();
+  await expect(status).toContainText("cancelled");
+  await page.unroute(worker);
+  await page.route(worker, (route) => route.abort());
+  await page.locator("#scan-extract").click();
+  await expect(status).toContainText("Live Text");
+  await expect(page.locator("#original")).toHaveValue("Existing draft");
+  await expect(page.locator("#scan-extract")).toBeEnabled();
+  await page.getByRole("button", { name: "Clear scan" }).click();
+  await expect(page.locator(".scan-thumbnail")).toHaveCount(0);
+  await expect(page.locator("#original")).toHaveValue("Existing draft");
 });

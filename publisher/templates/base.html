@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#fffaf0">
   <meta name="referrer" content="no-referrer">
-  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:; script-src 'self'; style-src 'self'; font-src 'self'; connect-src 'self' {{ submission_api_origin }}; base-uri 'none'; form-action 'none'">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src 'self' data:{% if route == 'import/' %} blob:{% endif %}; script-src 'self'{% if route == 'import/' %} 'wasm-unsafe-eval'{% endif %}; style-src 'self'; font-src 'self'; connect-src 'self' {{ submission_api_origin }}; worker-src 'self'; base-uri 'none'; form-action 'none'">
   <title>{{ title }} · {{ site }}</title>
   <link rel="canonical" href="{{ canonical }}">
   <link rel="icon" href="{{ base }}assets/mark.svg">

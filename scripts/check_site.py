@@ -19,6 +19,22 @@ def read_json(path):
 def check_site(directory: Path, site_url: str):
     base = checked_site_url(site_url)
     assert (directory / "index.html").is_file()
+    ocr = directory / "assets/ocr"
+    expected = {"entry.js"} | {
+        "7.0.0/" + name
+        for name in (
+            "worker.min.js",
+            "worker.min.js.LICENSE.txt",
+            "eng.traineddata.gz",
+            "tesseract-LICENSE.txt",
+            "core-LICENSE.txt",
+            "tessdata-fast-LICENSE.txt",
+            "tesseract-core-lstm.wasm.js",
+            "tesseract-core-simd-lstm.wasm.js",
+            "tesseract-core-relaxedsimd-lstm.wasm.js",
+        )
+    }
+    assert {p.relative_to(ocr).as_posix() for p in ocr.rglob("*") if p.is_file()} == expected
     recipes = read_json(directory / "recipe-index.json")
     ids = {recipe["id"] for recipe in recipes}
     assert len(ids) == len(recipes)
@@ -40,9 +56,19 @@ def check_site(directory: Path, site_url: str):
                 ".jpeg",
                 ".woff2",
                 ".txt",
+                ".gz",
             }, path
+            if path.suffix == ".gz":
+                assert path == ocr / "7.0.0/eng.traineddata.gz"
             if path.suffix == ".txt":
-                assert path.name in {"dm-sans-license.txt", "fraunces-license.txt"}
+                assert path.name in {
+                    "dm-sans-license.txt",
+                    "fraunces-license.txt",
+                    "tesseract-LICENSE.txt",
+                    "core-LICENSE.txt",
+                    "tessdata-fast-LICENSE.txt",
+                    "worker.min.js.LICENSE.txt",
+                }
     for path in directory.rglob("index.html"):
         soup = BeautifulSoup(path.read_text(encoding="utf-8"), "html.parser")
         route = path.relative_to(directory).as_posix().removesuffix("index.html")

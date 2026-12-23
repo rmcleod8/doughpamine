@@ -21,6 +21,31 @@
           </label>
         </div>
         <textarea id="original" rows="11" autocomplete="off" spellcheck="false" placeholder="Recipe name&#10;&#10;Ingredients&#10;1 ½ cups milk&#10;2 eggs&#10;…&#10;&#10;Instructions&#10;1. Whisk the milk and eggs.&#10;…"></textarea>
+        <details class="scan-panel">
+          <summary>Scan a photo</summary>
+          <p class="hint">Fill the frame in good light. Choose up to 3 pages of one recipe. Printed text works best; handwriting may need careful correction. Your photos stay on this device. For handwriting, open the photo in iPhone Photos, tap Live Text, copy the recipe and paste it above.</p>
+          <div class="scan-actions">
+            <label class="button plain" for="scan-camera">Take photo</label>
+            <input id="scan-camera" class="visually-hidden" type="file" accept="image/*" capture="environment">
+            <label class="button plain" for="scan-files">Choose photos</label>
+            <input id="scan-files" class="visually-hidden" type="file" accept="image/*" multiple>
+          </div>
+          <div id="scan-preview" class="scan-preview" aria-label="Selected recipe photos"></div>
+          <div class="between scan-actions">
+            <button id="scan-extract" class="accent" type="button" disabled>Extract text</button>
+            <button id="scan-reset" class="plain" type="button" hidden>Clear scan</button>
+            <button id="scan-cancel" class="plain" type="button" hidden>Cancel</button>
+          </div>
+          <p id="scan-status" class="hint" role="status" aria-live="polite"></p>
+          <div id="scan-result" hidden>
+            <p class="notice">Compare the text with your photo. Check fractions like ½, tsp versus tbsp, oven temperatures and baking times.</p>
+            <details><summary>Original extraction</summary><pre id="scan-raw"></pre></details>
+            <label class="field" for="scan-text">Extracted text (edit before use)</label>
+            <textarea id="scan-text" rows="12" autocomplete="off" spellcheck="false"></textarea>
+            <button id="scan-use" class="accent" type="button">Use this text in the recipe form</button>
+            <p class="hint">After review, copy or download the YAML to send to the cookbook owner. Submitting on GitHub creates a public issue.</p>
+          </div>
+        </details>
         <div class="between">
           <span class="hint" id="size">Up to 128 KiB</span>
           <button id="parse" class="accent" type="button">Review recipe →</button>
