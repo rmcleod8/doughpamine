@@ -1,0 +1,37 @@
+schema_version: 1
+id: bourbon-lime-rickey
+name: Bourbon Lime Rickey
+status: published
+category: drinks
+tags:
+- bourbon
+- cherry liquer
+ingredients:
+- group: Ingredients
+  items:
+  - original: 2oz Bourbon
+    quantity: 2
+    display_quantity: '2'
+    unit: oz
+    name: Bourbon
+  - original: 1/2oz Cherry Liquer
+    quantity: 0.5
+    display_quantity: 1/2
+    unit: oz
+    name: Cherry Liquer
+  - original: 3/4oz Fresh Squeezed Lime Juice
+    quantity: 0.75
+    display_quantity: 3/4
+    unit: oz
+    name: Fresh Squeezed Lime Juice
+  - name: Seltzer
+    quantity: null
+    unit: null
+    original: Seltzer
+  - name: Angunista Bitters
+    quantity: null
+    unit: null
+    original: Angunista Bitters
+instructions:
+- text: Add Ice, Bourbon, Cherry Liquer, Lime juice, top with seltzer and bitters. Mix with spoon
+notes: []
