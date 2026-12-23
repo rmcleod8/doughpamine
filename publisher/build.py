@@ -111,6 +111,7 @@ def copy_assets(output, recipes):
     assets = output / "assets"
     assets.mkdir()
     shutil.copyfile(ROOT / ".build/import.js", assets / "import.js")
+    shutil.copytree(ROOT / ".build/ocr", assets / "ocr")
     for name in ("site.css", "site.js", "shopping-list.js", "mark.svg", "import.css"):
         shutil.copyfile(ASSETS / name, assets / name)
     for name in ("fraunces", "dm-sans"):

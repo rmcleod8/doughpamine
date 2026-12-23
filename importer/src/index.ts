@@ -1,3 +1,4 @@
+import { setupScanner } from "./ocr/scanner";
 import { submission } from "./submission";
 import { adapt, type Format } from "./adapters";
 import { emptyRecipe, ingredientLine, slugPattern, amountText } from "./mapper";
@@ -247,6 +248,20 @@ byId("blank").addEventListener("click", () => start(true));
 original.addEventListener("input", () => {
   byId("size").textContent =
     (bytes(original.value) / 1024).toFixed(1) + " of 128 KiB";
+});
+
+setupScanner((text) => {
+  if (
+    (original.value.trim() || current) &&
+    !window.confirm("Replace the recipe text already in the form?")
+  )
+    return false;
+  original.value = text;
+  format.value = "text";
+  original.dispatchEvent(new Event("input", { bubbles: true }));
+
+  original.focus();
+  return true;
 });
 const editId = new URLSearchParams(location.search).get("edit");
 if (editId !== null) void loadEdit(editId);

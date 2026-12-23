@@ -19,6 +19,7 @@
     "@fontsource-variable/dm-sans": "5.3.1",
     "@fontsource-variable/fraunces": "5.3.2",
     "ajv": "8.20.0",
+    "tesseract.js": "7.0.0",
     "yaml": "2.9.1"
   },
   "devDependencies": {
@@ -28,6 +29,7 @@
     "esbuild": "0.28.2",
     "playwright-core": "1.60.0",
     "prettier": "3.10.3",
+    "tesseract.js-core": "7.0.0",
     "typescript": "7.1.2",
     "vitest": "4.1.12"
   }

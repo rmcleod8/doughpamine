@@ -128,6 +128,55 @@
 .input-panel {
   border-color: var(--ink);
 }
+.scan-panel {
+  border-top: 1px solid var(--line);
+  padding-top: 0.9rem;
+}
+.scan-panel summary {
+  cursor: pointer;
+  color: var(--red);
+  font-weight: 700;
+  min-height: 44px;
+  padding: 0.6rem 0;
+}
+.scan-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.7rem;
+  flex-wrap: wrap;
+}
+.scan-preview {
+  display: flex;
+  gap: 0.7rem;
+  overflow-x: auto;
+  margin: 0.8rem 0;
+}
+.scan-thumbnail {
+  width: min(32vw, 160px);
+  height: 150px;
+  object-fit: contain;
+  background: var(--soft);
+  border: 1px solid var(--line);
+  border-radius: 0.6rem;
+}
+.scan-photo {
+  display: grid;
+  justify-items: center;
+  gap: 0.4rem;
+  flex: none;
+}
+.workspace input.visually-hidden[type="file"] {
+  min-height: 0;
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
 #original {
   padding: 1rem;
   line-height: 1.55;
@@ -308,4 +357,34 @@
   #original {
     height: 14rem;
   }
+}
+.scan-thumbnail {
+  height: min(32vw, 160px);
+}
+.turn-1 {
+  transform: rotate(90deg);
+}
+.turn-2 {
+  transform: rotate(180deg);
+}
+.turn-3 {
+  transform: rotate(270deg);
+}
+.scan-preview {
+  flex-wrap: wrap;
+}
+.scan-actions label:has(+ input:focus-visible) {
+  outline: 2px solid currentColor;
+}
+#scan-raw {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+.scan-large {
+  width: min(65vw, 38rem);
+  height: min(65vw, 38rem);
+  object-fit: contain;
+}
+.scan-photo {
+  max-width: 100%;
 }

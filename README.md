@@ -13,6 +13,8 @@ The initial GitHub Pages project address is `https://rmcleod8.github.io/doughpam
 5. When submission is enabled, **Open prefilled issue** sends the payload to GitHub. Sign in, check the issue and click **Submit new issue**. For long links or mobile failures, use **Copy issue body**, open a blank issue and paste the entire block. A recipe can be up to 128 KiB, plain text up to 1,200 lines of 4,000 characters, the issue block up to 60,000 UTF-8 bytes and the prefilled URL up to 7,200 characters.
 6. Approved submitters get a link on the issue. Review the PR diff and private or repository-visible preview artifact. The owner checks and merges. If a revision is stale, reload the live recipe and reapply the edits.
 
+For recipe cards and multi-page photos, see [Scanning a recipe](docs/scanning-recipes.md).
+
 **Privacy.** On a public repository everyone can see proposals, issue bodies, draft files, attachments, commit history, workflow logs and approved original text. The website excludes drafts. Never submit sensitive content or raw exports. A prefilled URL can be retained in history. Original text is included only if explicitly selected.
 
 ## Run locally
