@@ -1,0 +1,55 @@
+schema_version: 1
+id: hot-pepperoncini-feta-dip
+name: Hot Pepperoncini Feta Dip ’
+status: published
+category: appetizers
+tags:
+- dips
+ingredients:
+- group: Ingredients
+  items:
+  - original: 1 (16 02.) jar sliced pepperoncini, o
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: (16 02.) jar sliced pepperoncini, o
+  - name: drained
+    quantity: null
+    unit: null
+    original: drained
+  - original: 5 oz. block feta cheese
+    quantity: 5
+    display_quantity: '5'
+    unit: oz
+    name: block feta cheese
+  - original: 2 tbsp. olive oil 8,933
+    quantity: 2
+    display_quantity: '2'
+    unit: tbsp
+    name: olive oil 8,933
+  - original: 1 tsp. garlic powder
+    quantity: 1
+    display_quantity: '1'
+    unit: tsp
+    name: garlic powder
+  - original: 1/2 cup full-fat plain Greek yogurt
+    quantity: 0.5
+    display_quantity: 1/2
+    unit: cup
+    name: full-fat plain Greek yogurt
+  - original: 2 tbsp. chopped fresh chives
+    quantity: 2
+    display_quantity: '2'
+    unit: tbsp
+    name: chopped fresh chives
+instructions:
+- text: Add the feta and drained pepperoncini to an oven safe baking dish.
+- text: Drizzle-with olive oil and’sprinkle withgarlic powder and crushed red pepper a flakes.
+- text: Bake at 400°F for 20 minutes.
+  timer_seconds: 1200
+  temperature:
+    value: 400
+    unit: F
+- text: 4 Mach the feta and stir it together
+- text: Stir in the Greek yogurt and choppedchives.
+notes: []
