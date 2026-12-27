@@ -143,7 +143,7 @@ test("loads OCR only on request and reads a local printed recipe image", async (
       unexpected.push(url.pathname);
   });
   await expect.poll(() => ocrRequests.length).toBe(0);
-  await page.getByText("Scan a photo").click();
+  await page.getByRole("button", { name: "Import from photo" }).click();
   const image = await printedPhoto(page);
   await page.locator("#scan-files").setInputFiles({
     name: "recipe.png",
@@ -164,7 +164,7 @@ test("loads OCR only on request and reads a local printed recipe image", async (
   await page.getByRole("button", { name: "Extract text" }).click();
   await expect(page.locator("#scan-result")).toBeVisible({ timeout: 120_000 });
   const extracted = (
-    await page.locator("#scan-text").inputValue()
+    await page.locator("#original").inputValue()
   ).toLowerCase();
   expect(extracted).toMatch(/^lemon icing[\s\S]+\n\nlemon cake/);
   expect(extracted).toContain("1 1/2 cups flour");
@@ -183,13 +183,19 @@ test("loads OCR only on request and reads a local printed recipe image", async (
   await page.locator("#original").fill("Keep existing");
   const corrected =
     "Lemon Cake\nCategory: Desserts\nIngredients\n1 ½ cups flour\nInstructions\n1. Bake at 350°F for 9–11 minutes.";
-  await page.locator("#scan-text").fill(corrected);
   page.once("dialog", (dialog) => dialog.dismiss());
-  await page.locator("#scan-use").click();
+  await page.locator("#scan-extract").click();
+  await expect(page.locator("#scan-status")).toHaveText(
+    "Existing recipe kept.",
+  );
   await expect(page.locator("#original")).toHaveValue("Keep existing");
   page.once("dialog", (dialog) => dialog.accept());
-  await page.locator("#scan-use").click();
-  await expect(page.locator("#original")).toHaveValue(corrected);
+  await page.locator("#scan-extract").click();
+  await expect(page.locator("#original")).toHaveValue(/Lemon Icing/i);
+  await page.locator("#scan-reset").click();
+  await expect(page.locator("#original")).toHaveValue(/Lemon Icing/i);
+  await expect(page.locator("#paste textarea")).toHaveCount(1);
+  await page.locator("#original").fill(corrected);
   await page.locator("#parse").click();
   await page.getByRole("button", { name: "Preview recipe" }).click();
   const yaml = await page.getByLabel("Recipe YAML").inputValue();
@@ -544,7 +550,7 @@ test("scans preserve drafts through cancellation, page changes and worker failur
 }) => {
   await page.goto("import/");
   await page.locator("#original").fill("Existing draft");
-  await page.getByText("Scan a photo").click();
+  await page.getByRole("button", { name: "Import from photo" }).click();
   const file = {
     name: "private-card.png",
     mimeType: "image/png",
@@ -587,4 +593,25 @@ test("scans preserve drafts through cancellation, page changes and worker failur
   await page.getByRole("button", { name: "Clear scan" }).click();
   await expect(page.locator(".scan-thumbnail")).toHaveCount(0);
   await expect(page.locator("#original")).toHaveValue("Existing draft");
+});
+
+test("iPhone Live Text paste can be cleaned and restored without OCR", async ({
+  page,
+}) => {
+  const assets: string[] = [];
+  page.on("request", (r) => {
+    if (r.url().includes("/assets/ocr/")) assets.push(r.url());
+  });
+  await page.goto("import/");
+  const raw =
+    "Ingredients\n• ½ cup flour\nDirections\n1) Mix the\nflour with water.";
+  await page.locator("#original").fill(raw);
+  await page.getByRole("button", { name: "iPhone Live Text" }).click();
+  await page.getByRole("button", { name: "Clean up pasted text" }).click();
+  await expect(page.locator("#original")).toHaveValue(
+    "Ingredients\n½ cup flour\nDirections\n1. Mix the flour with water.",
+  );
+  await page.getByRole("button", { name: "Undo cleanup" }).click();
+  await expect(page.locator("#original")).toHaveValue(raw);
+  expect(assets).toEqual([]);
 });

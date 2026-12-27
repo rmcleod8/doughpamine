@@ -17,7 +17,7 @@ const numbered =
   /^(?:(?:step\s+)?\d{1,3}[.):]|step\s+\d{1,3}\s*[-–—])\s+(.+)$/i;
 const groupTitle =
   /^(dough|coating|filling|frosting|topping|sauce|garnish|icing|glaze|crust|dressing|batter|marinade)$/i;
-const verb =
+export const instructionVerb =
   /^(?:add|bake|beat|blend|boil|bring|chill|combine|cook|cover|cream together|cut|divide|drain|fold|fry|heat|knead|leave|let|melt|mix|place|pour|preheat|refrigerate|remove|rest|roast|roll|serve|set|sift|simmer|slice|spread|stir|transfer|use|warm|whisk)\b/i;
 
 function metadata(
@@ -160,7 +160,7 @@ export function parseText(originalText: string): AdapterResult {
       groups.at(-1)!.items.push(found);
       continue;
     }
-    if (mode === "ingredients" && verb.test(text)) {
+    if (mode === "ingredients" && instructionVerb.test(text)) {
       mode = "steps";
       steps.push(step(text));
       continue;

@@ -1,9 +1,10 @@
+import { cleanScanText } from "./ocr/cleanup";
 import { setupScanner } from "./ocr/scanner";
 import { submission } from "./submission";
-import { adapt, type Format } from "./adapters";
+import { adapt, inputFormat, type Format } from "./adapters";
 import { emptyRecipe, ingredientLine, slugPattern, amountText } from "./mapper";
 import { resolve, type Choice } from "./mapper/resolve";
-import { bytes, validated } from "./validator";
+import { bytes, maxBytes, validated } from "./validator";
 import { edit } from "./editor";
 import {
   el,
@@ -250,7 +251,57 @@ original.addEventListener("input", () => {
     (bytes(original.value) / 1024).toFixed(1) + " of 128 KiB";
 });
 
+const importOptions = document.querySelectorAll<HTMLButtonElement>(
+  ".import-options button",
+);
+for (const option of importOptions) {
+  option.addEventListener("click", () => {
+    const opening = option.getAttribute("aria-expanded") === "false";
+    for (const other of importOptions) {
+      const expanded = other === option && opening;
+      other.setAttribute("aria-expanded", String(expanded));
+      byId(other.getAttribute("aria-controls")!).hidden = !expanded;
+    }
+  });
+}
+const undoCleanup = byId<HTMLButtonElement>("undo-clean");
+let beforeCleanup = "";
+original.addEventListener("input", () => {
+  beforeCleanup = "";
+  undoCleanup.hidden = true;
+  byId("clean-status").textContent = "";
+});
+byId("clean-paste").addEventListener("click", () => {
+  const previous = original.value;
+  if (bytes(previous) > maxBytes) {
+    byId("clean-status").textContent =
+      "Shorten or split the text to fit 128 KiB.";
+    return;
+  }
+  if (inputFormat(previous, format.value as Format) !== "text") {
+    byId("clean-status").textContent = "Choose plain text to clean up a scan.";
+    return;
+  }
+  const cleaned = cleanScanText(previous);
+  if (cleaned === previous) {
+    byId("clean-status").textContent = previous
+      ? "No formatting changes needed."
+      : "Paste the recipe text first.";
+    return;
+  }
+  original.value = cleaned;
+  original.dispatchEvent(new Event("input", { bubbles: true }));
+  beforeCleanup = previous;
+  undoCleanup.hidden = false;
+  byId("clean-status").textContent = "Scan formatting cleaned up.";
+});
+undoCleanup.addEventListener("click", () => {
+  original.value = beforeCleanup;
+  original.dispatchEvent(new Event("input", { bubbles: true }));
+  original.focus();
+});
 setupScanner((text) => {
+  if (byId("paste").hidden) return false;
   if (
     (original.value.trim() || current) &&
     !window.confirm("Replace the recipe text already in the form?")
