@@ -79,6 +79,10 @@ Owner requested the preview action be labelled “Add Recipe on GitHub”; the p
 
 Owner reports the merged share fallback is live but Safari says both native sharing and clipboard are unavailable. Verified the public JS asset contains the merged `navigator.share()` call and checked page headers; no `Permissions-Policy` header is present. Safari rejects the native call, but the failure name has not yet been observed. Follow-up code displays an immediate “Opening the share menu…” status and the API rejection name, then points to a separate Copy text tap instead of attempting clipboard after a failed native-share call. This avoids relying on the activation consumed by `navigator.share()` (see WebKit's user activation documentation). `make test build` passed and shopping-list browser tests passed 40/40 across desktop and phone profiles. These browser profiles do not reproduce iPhone Safari. The follow-up is not yet deployed; a physical iPhone check remains necessary.
 
+## iPhone HTTPS confirmation · December 19, 2026
+
+Owner reports the native iPhone share sheet works after opening the cookbook over `https://`; the earlier attempt used an HTTP session. Owner provided the resulting share text with the expected shopping-list title and grocery items. Physical iPhone sharing is now confirmed complete. No product change is needed to make the share sheet appear when the secure site URL is used. H5 branch protection and Airtable archive/delete decision remain open. The unmerged share diagnostic follow-up is optional and not needed for this fix.
+
 ## Recipe photo OCR · December 23, 2026
 
 Resumed the local feature/recipe-photo-ocr branch at 48d7158. GitHub reported the existing repository is public and main is its default branch. Local review is available with `SITE_URL=https://doughpamine.kitchen/ make serve PORT=8017` at `http://127.0.0.1:8017/import/`.
@@ -90,3 +94,20 @@ The browser tests use synthetic images. They cover two-page ordering, exact prin
 `make test` passed 59 importer, 12 Worker and 49 Python tests. Both `SITE_URL=https://doughpamine.kitchen/ make browser-test` and `SITE_URL=https://rmcleod8.github.io/doughpamine/ make browser-test` built and checked 34 recipes and passed 64/64 browser checks each on Chromium and WebKit.
 
 Pre-merge gate OCR-H1 remains open for a real printed card, handwriting and a rotated multi-page recipe. Compare the transcription with the originals and report any incorrect quantities after correction, whether page order is clear and whether Live Text/manual entry is sufficient for handwriting. Keep family photos on the review device. Physical iPhone camera/HEIC, family handoff and Home View checks remain pending. No production changes were made.
+
+## OCR cleanup and iPhone Live Text · December 26, 2026
+
+Owner reports merging OCR and trying it twice. On feature/ocr-text-cleanup, photo scans now produce an editable, cleaned copy alongside Original extraction. Cleanup removes list markers and invisible formatting, normalizes step labels and joins likely wrapped instructions while retaining quantities, Unicode fractions, ranges and page breaks. Live Text users can insert or paste into Recipe text and explicitly apply or undo the same cleanup. Raw recognition and clipboard contents stay on the device. The site uses the standard iOS text field and documents the system menu and Photos workflows.
+
+Local make test build passed 61 importer, 12 Worker and 49 Python tests and verified 36 published recipes. Physical iPhone menu availability and accuracy on the owner's cards require device testing.
+The full Chromium and mobile WebKit suite passed 66/66 checks, including Live Text-style paste, cleanup and undo without an OCR asset request.
+
+A local Chromium scan of the owner-provided screenshot reproduced repeated bullet-to-letter errors and photo/rating text artifacts. Cleanup now removes repeated leading lowercase e markers in labeled equipment and ingredient lists and rejoins wrapped numbered instructions, including conditional continuations. Rescanning the same image produced five equipment lines, twelve ingredient lines and two instruction lines. Layout-mode experimentation still picked up sidebar noise, so the recognition mode is unchanged. The screenshot stayed outside Git. A visually checked excerpt in the ignored private directory parsed with twelve ingredients, two instructions, all four timing values and zero unresolved lines. The screenshot ends during the recipe. Updated make test build passed, including the new list-context and numbered-step regression tests.
+
+## Single recipe input · December 26, 2026
+
+The importer now places iPhone Live Text and Import from photo side by side above Recipe text. Successful photo extraction fills and focuses the shared field. Rescanning prompts before replacing a draft, and clearing a scan keeps the recipe text. Original extraction remains available for comparison. Confirmed the one-field layout with WebKit at 320, 390 and 1280 pixels and checked a real screenshot scan locally. The resulting field retained five equipment lines, twelve ingredients and two steps. `make test build` passed (63 importer, 12 Worker, 49 Python tests and 36 recipes). `SITE_URL=https://doughpamine.kitchen/ make browser-test` passed all 66 checks. Changes remain local.
+
+Added a plain-text editing hint beside Recipe text and linked it to the field for screen readers. Verified the hint in the generated importer and ran make build successfully.
+
+The import options now use a warm cream fill at rest. Renamed Start blank to Use recipe wizard. The build passed and mobile-width WebKit verified both default fills and entry into the structured editor.

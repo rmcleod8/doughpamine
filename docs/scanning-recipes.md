@@ -1,6 +1,10 @@
 # Scanning a recipe
 
-Open **Add a recipe → Scan a photo**. Photograph one recipe in good light. Choose up to three pages, move them into reading order, rotate sideways pages, then tap **Extract text**. The English reader works best with print. Compare the extraction with the card, especially fractions, teaspoons versus tablespoons, temperatures and ranges. Edit it before tapping **Use this text in the recipe form → Review recipe**.
+Open **Add a recipe → Import from photo**. Photograph one recipe in good light. Choose up to three pages, move them into reading order, rotate sideways pages, then tap **Extract text**. The English reader works best with print. Compare the extraction with the card, especially fractions, teaspoons versus tablespoons, temperatures and ranges. The scan fills **Recipe text** directly. Edit it there, then tap **Review recipe**. If the field already contains a recipe, confirm before replacing it.
+
+On iPhone, you can skip **Extract text**. Tap the Recipe text field and open its editing menu. If **AutoFill → Scan Text** appears, aim at the card and tap **Insert**. In Camera or Photos, tap Detect Text, select the recipe, copy it and paste into **Recipe text**. Open **iPhone Live Text → Clean up pasted text** to remove list bullets and tidy wrapped instructions. **Undo cleanup** restores the paste before you edit. [Apple’s Live Text guide](https://support.apple.com/guide/iphone/iph37fdd714b/ios)
+
+Photo scans apply the same cleanup automatically. Open **Original extraction** to compare punctuation and line breaks with the reader’s output. Cleanup preserves fractions, degrees and ranges, and leaves ambiguous breaks for review.
 
 The reader accepts still JPEG, PNG, WebP and browser-decodable HEIC files up to 12 MiB and 60 megapixels each. An iPhone may provide a converted JPEG. If the picker supplies an unsupported HEIC or the handwriting is hard to read, take a screenshot or open the photo in Photos, tap Live Text, select and copy the text, then paste it in the recipe form. You can also type corrections by hand.
 

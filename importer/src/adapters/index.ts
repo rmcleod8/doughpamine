@@ -52,19 +52,24 @@ function structured(text: string, isJSON: boolean) {
   }
 }
 
+export function inputFormat(originalText: string, format: Format) {
+  if (format === "auto") {
+    return /^\s*[{[]/.test(originalText)
+      ? "json"
+      : /^(?:schema_version\s*:|---\s*$)/m.test(originalText)
+        ? "yaml"
+        : "text";
+  }
+  return format;
+}
+
 export function adapt(
   originalText: string,
   format: Format = "auto",
 ): AdapterResult {
   if (!originalText.trim()) throw Error("Paste a recipe first.");
   if (bytes(originalText) > maxBytes) throw Error("Paste at most 128 KiB.");
-  if (format === "auto") {
-    format = /^\s*[{[]/.test(originalText)
-      ? "json"
-      : /^(?:schema_version\s*:|---\s*$)/m.test(originalText)
-        ? "yaml"
-        : "text";
-  }
+  format = inputFormat(originalText, format);
   if (format === "text") return parseText(originalText);
   const recipe = validated(structured(originalText, format === "json"));
   return { recipe, originalText, warnings: [], unresolvedLines: [] };

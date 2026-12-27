@@ -1,5 +1,5 @@
 import { box, button, byId, details, el } from "../dom";
-import { bytes } from "../validator";
+import { cleanScanText } from "./cleanup";
 import { checkPhoto } from "./photo";
 export function setupScanner(accept: (text: string) => boolean) {
   const scanCamera = byId<HTMLInputElement>("scan-camera");
@@ -9,8 +9,6 @@ export function setupScanner(accept: (text: string) => boolean) {
   const scanCancel = byId<HTMLButtonElement>("scan-cancel");
   const scanStatus = byId("scan-status");
   const scanResult = byId("scan-result");
-  const scanText = byId<HTMLTextAreaElement>("scan-text");
-  const scanUse = byId<HTMLButtonElement>("scan-use");
   let photos: { file: File; turns: number; url: string }[] = [];
   let selection = 0;
   let scanController: AbortController | undefined;
@@ -22,7 +20,6 @@ export function setupScanner(accept: (text: string) => boolean) {
   }
   function clearResult() {
     stopScan();
-    scanText.value = "";
     byId("scan-raw").textContent = "";
     scanResult.hidden = true;
   }
@@ -57,7 +54,7 @@ export function setupScanner(accept: (text: string) => boolean) {
   }
   function renderPhotos() {
     scanExtract.disabled = !photos.length;
-    byId("scan-reset").hidden = !photos.length && !scanText.value;
+    byId("scan-reset").hidden = !photos.length && scanResult.hidden;
     scanPreview.replaceChildren();
     photos.forEach((photo, index) => {
       const label = `Page ${index + 1}`;
@@ -135,11 +132,6 @@ export function setupScanner(accept: (text: string) => boolean) {
   }
   window.addEventListener("pagehide", reset);
   byId("scan-reset").addEventListener("click", () => {
-    if (
-      scanText.value &&
-      !window.confirm("Clear the scan photos and extracted text?")
-    )
-      return;
     reset();
     scanStatus.textContent = "Scan cleared.";
     scanFiles.focus();
@@ -177,20 +169,20 @@ export function setupScanner(accept: (text: string) => boolean) {
         controller.signal,
       );
       if (!controller.signal.aborted) {
-        if (
-          scanText.value !== byId("scan-raw").textContent &&
-          !window.confirm("Replace your edited extraction with this scan?")
-        ) {
-          scanStatus.textContent = "Kept your edited text.";
+        const cleaned = cleanScanText(text);
+        if (!cleaned) {
+          scanStatus.textContent =
+            "No recipe text found. Try a clearer photo or use Live Text.";
+          return;
+        }
+        if (!accept(cleaned)) {
+          scanStatus.textContent = "Existing recipe kept.";
           return;
         }
         byId("scan-raw").textContent = text;
-        scanText.value = text;
         scanResult.hidden = false;
-        scanText.focus();
-        scanStatus.textContent = text
-          ? "Text extracted. Check it against the photo."
-          : "No text was found. Try a clearer photo or use Live Text and paste.";
+        scanStatus.textContent =
+          "Recipe text filled. Check the measurements before review.";
       }
     } catch (error) {
       if (!controller.signal.aborted)
@@ -201,22 +193,6 @@ export function setupScanner(accept: (text: string) => boolean) {
     } finally {
       clearTimeout(timeout);
       if (scanController === controller) stopScan();
-    }
-  });
-  scanUse.addEventListener("click", () => {
-    if (bytes(scanText.value) > 128 * 1024) {
-      scanStatus.textContent = "Shorten or split the text to fit 128 KiB.";
-      return;
-    }
-    if (!scanText.value.trim()) {
-      scanStatus.textContent =
-        "No text to use yet. Edit the extracted text or try another photo.";
-      return;
-    }
-    if (accept(scanText.value)) {
-      stopScan();
-      scanStatus.textContent =
-        "Text is in the recipe form. Review it when you are ready.";
     }
   });
 }

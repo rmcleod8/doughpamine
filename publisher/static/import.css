@@ -128,6 +128,24 @@
 .input-panel {
   border-color: var(--ink);
 }
+.import-options {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.5rem;
+}
+.import-options button,
+#blank {
+  padding-inline: 0.4rem;
+  background: var(--soft);
+  border-color: var(--line);
+  color: var(--ink);
+}
+.import-options button:hover,
+#blank:hover,
+.import-options button[aria-expanded="true"] {
+  border-color: var(--red);
+  color: var(--red);
+}
 .scan-panel {
   border-top: 1px solid var(--line);
   padding-top: 0.9rem;
