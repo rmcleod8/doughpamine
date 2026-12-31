@@ -1,0 +1,121 @@
+schema_version: 1
+id: italian-penicillin-soup
+name: Italian Penicillin soup
+status: published
+category: mains
+tags:
+- soup
+ingredients:
+- group: Ingredients
+  items:
+  - name: BROTH
+    quantity: null
+    unit: null
+    original: BROTH
+  - original: 1 medium yellow onion, roughly chopped
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: medium yellow onion, roughly chopped
+  - original: 2 large carrots, roughly chopped
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: large carrots, roughly chopped
+  - original: 2 celery ribs, roughly chopped
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: celery ribs, roughly chopped
+  - original: 6 garlic cloves, lightly smashed
+    quantity: 6
+    display_quantity: '6'
+    unit: null
+    name: garlic cloves, lightly smashed
+  - original: 1 tbsp each butter & olive oil
+    quantity: 1
+    display_quantity: '1'
+    unit: tbsp
+    name: each butter & olive oil
+  - original: ⅓ cup dry white wine (optional, but yummy)
+    quantity: 0.3333333333333333
+    display_quantity: ⅓
+    unit: cup
+    name: dry white wine (optional, but yummy)
+  - original: 4 cups chicken bone broth
+    quantity: 4
+    display_quantity: '4'
+    unit: cup
+    name: chicken bone broth
+  - original: 4 cups chicken broth
+    quantity: 4
+    display_quantity: '4'
+    unit: cup
+    name: chicken broth
+  - original: 1 tsp Better Than Bouillon chicken base
+    quantity: 1
+    display_quantity: '1'
+    unit: tsp
+    name: Better Than Bouillon chicken base
+  - original: 1 Parmesan rind
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: Parmesan rind
+  - original: 2 sprigs thyme
+    quantity: 2
+    display_quantity: '2'
+    unit: sprig
+    name: thyme
+  - original: 1 sprig rosemary
+    quantity: 1
+    display_quantity: '1'
+    unit: sprig
+    name: rosemary
+  - original: 1 bay leaf
+    quantity: 1
+    unit: null
+    name: bay leaf
+    display_quantity: '1'
+  - name: Dried oregano
+    quantity: null
+    unit: null
+    original: Dried oregano, to taste
+    qualifier: to taste
+  - name: PASTINA
+    quantity: null
+    unit: null
+    original: PASTINA
+  - original: 1¼ cups dry pastina
+    quantity: 1.25
+    display_quantity: 1¼
+    unit: cup
+    name: dry pastina
+  - original: 2 tbsp butter
+    quantity: 2
+    display_quantity: '2'
+    unit: tbsp
+    name: butter
+  - original: 2 pasteurized egg yolks
+    quantity: 2
+    display_quantity: '2'
+    unit: null
+    name: pasteurized egg yolks
+  - original: • A generous amount of freshly grated Parmesan (measure with your heart)
+    name: • A generous amount of freshly grated Parmesan (measure with your heart)
+    quantity: null
+    unit: null
+  - name: Reserved pasta water
+    quantity: null
+    unit: null
+    original: Reserved pasta water
+instructions:
+- text: Heat butter & olive oil in a large pot. Sauté onion, carrots & celery for 7-8 mins. Add garlic and cook for another 1-2 mins.
+- text: Deglaze with white wine and reduce by half. Add both broths, bouillon, Parmesan rind & herbs.
+- text: Gently simmer for 45-60 mins, or until the vegetables are very tender.
+- text: Remove Parmesan rind, herb stems & bay leaf. Turn off the heat and immersion blend until smooth. Season to taste, then finish with black pepper and a squeeze of lemon juice.
+- text: Separately, cook pastina according to package directions, reserving some pasta water before draining.
+- text: Off the heat, stir butter into the warm pastina, followed by egg yolks, plenty of Parmesan & a splash of pasta water until silky and creamy.
+- text: Spoon pastina into bowls and ladle the hot golden broth around it. Finish with freshly grated Parmesan, cracked black pepper & lemon zest.
+- text: • Salt & black pepper, to taste
+notes: []
