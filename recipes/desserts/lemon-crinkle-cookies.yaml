@@ -1,0 +1,84 @@
+schema_version: 1
+id: lemon-crinkle-cookies
+name: Lemon crinkle cookies
+status: published
+category: desserts
+tags:
+- cookies
+ingredients:
+- group: Ingredients
+  items:
+  - original: 230g gluten free 1-to-1 baking flour
+    quantity: 230
+    display_quantity: '230'
+    unit: g
+    name: gluten free 1-to-1 baking flour
+  - original: 100g salted butter, softened
+    quantity: 100
+    display_quantity: '100'
+    unit: g
+    name: salted butter, softened
+  - original: 155g caster sugar
+    quantity: 155
+    display_quantity: '155'
+    unit: g
+    name: caster sugar
+  - original: 1 large egg + 1 egg yolk
+    quantity: 1
+    display_quantity: '1'
+    unit: null
+    name: large egg + 1 egg yolk
+  - original: 25g fresh lemon juice
+    quantity: 25
+    display_quantity: '25'
+    unit: g
+    name: fresh lemon juice
+  - original: Zest of 2 lemons
+    name: Zest of 2 lemons
+    quantity: null
+    unit: null
+  - original: 1/2 tsp vanilla extract
+    name: vanilla extract
+    quantity: 0.5
+    unit: tsp
+    display_quantity: 1/2
+  - original: 1 tsp baking powder
+    quantity: 1
+    display_quantity: '1'
+    unit: tsp
+    name: baking powder
+  - original: 1/8 tsp baking soda
+    name: baking soda
+    quantity: 0.125
+    unit: tsp
+    display_quantity: 1/8
+  - original: 1/4 tsp salt
+    name: salt
+    quantity: 0.25
+    unit: tsp
+    display_quantity: 1/4
+- group: For rolling
+  items:
+  - name: granulated sugar
+    quantity: null
+    unit: null
+    original: granulated sugar
+  - name: Powdered sugar
+    quantity: null
+    unit: null
+    original: Powdered sugar
+instructions:
+- text: Rub the lemon zest into the caster sugar with your fingertips until fragrant.
+- text: Add the softened butter and cream together for 1-2 minutes until smooth and fluffy.
+- text: Mix in the egg, egg yolk, lemon juice and vanilla extract.
+- text: In a separate bowl, whisk together the flour, baking powder, baking soda and salt. Add to the wet ingredients and mix until a soft dough forms.
+- text: Cover and refrigerate for 2-3 hours, or overnight.
+- text: Preheat your oven to 175°C conventional (160°C fan).
+- text: Scoop the chilled dough into approximately 33g balls.
+- text: Roll each ball in granulated sugar, followed by a generous coating of icing sugar.
+- text: Arrange on a baking tray, leaving approximately 6cm between cookies. Don't flatten them!
+- text: Bake for 12-14 minutes, until the cookies have spread, the tops are beautifully cracked and the edges are set but the centres are still soft.
+- text: Leave to cool on the tray for 10 minutes before transferring to a cooling rack.
+  timer_seconds: 600
+- text: '*+ My tip: Don''t skip the chilling time or the double sugar coating. Both help create the beautiful crinkles!'
+notes: []
